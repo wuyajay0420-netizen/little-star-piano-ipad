@@ -2060,9 +2060,9 @@
       <div class="setting-row">
         <div class="setting-label">
           <strong>麥克風增益</strong>
-          <span id="gain-desc">4.5 倍（正常彈奏收不到時調高，環境吵雜誤判時調低）</span>
+          <span id="gain-desc">7.0 倍（正常彈奏收不到時調高，環境吵雜誤判時調低）</span>
         </div>
-        <input type="range" id="range-mic-gain" min="1" max="8" step="0.5" value="4.5" style="width:130px; accent-color:var(--coral);" />
+        <input type="range" id="range-mic-gain" min="1" max="10" step="0.5" value="7" style="width:130px; accent-color:var(--coral);" />
       </div>
     </div>
   </div>
@@ -2319,14 +2319,14 @@
       const defaultState = {
         stars: {}, // { levelId: 1..3 }
         highScore: 0,
-        settingsVersion: 2,
+        settingsVersion: 3,
         settings: {
           standMode: false,
           showSolfege: true,
           showJianpu: true,
           assistMode: false, // false = 純收音模式 (default)
           sensitivity: 5,
-          micGain: 4.5
+          micGain: 7.0
         }
       };
 
@@ -2338,17 +2338,19 @@
           const parsed = JSON.parse(raw);
           const settings = { ...defaultState.settings, ...(parsed.settings || {}) };
           settings.sensitivity = Math.min(5, Math.max(1, Math.round(Number(settings.sensitivity) || 5)));
-          settings.micGain = Math.min(8, Math.max(1, Number(settings.micGain) || 4.5));
-          // One-time boost for devices that saved the previous 3x / level-4
-          // defaults: normal playing was still too quiet there.
-          if ((Number(parsed.settingsVersion) || 0) < 2) {
+          settings.micGain = Math.min(10, Math.max(1, Number(settings.micGain) || 7.0));
+          // One-time boost for devices that saved older defaults: even the
+          // 4.5x / level-5 settings were still too quiet in real use, so
+          // move them to 7x gain with the lowered level-5 threshold once.
+          // Later manual adjustments are kept (settingsVersion stays 3).
+          if ((Number(parsed.settingsVersion) || 0) < 3) {
             settings.sensitivity = 5;
-            settings.micGain = 4.5;
+            settings.micGain = 7.0;
           }
           return {
             stars: parsed.stars || {},
             highScore: Number(parsed.highScore) || 0,
-            settingsVersion: 2,
+            settingsVersion: 3,
             settings
           };
         } catch {
@@ -2392,14 +2394,18 @@
       let noiseFloor = 0;
       let calibratingUntil = 0;
       let calibrationSamples = [];
-      // Thresholds are post-gain RMS values. With the default 4.5x mic gain
-      // and sensitivity 5 (0.005), the input-equivalent threshold is ~0.0011:
-      // about 3x more sensitive than the previous 3x / level-4 default and
-      // about 14x more sensitive than the original gain-1x / 0.016 default.
-      const SENS_MAP = { 1: 0.036, 2: 0.024, 3: 0.013, 4: 0.008, 5: 0.005 };
+      // Thresholds are post-gain RMS values, lowered again after real-iPad
+      // testing showed soft playing still missed. With the default 7x mic
+      // gain and sensitivity 5 (0.003, down from 0.005), the
+      // input-equivalent threshold is ~0.00043: about 2.6x more sensitive
+      // than the previous 4.5x / 0.005 default. The noise-calibration
+      // multiplier also drops 2.5 -> 2.0 so the calibrated floor does not
+      // cancel out the lower threshold, while still guarding against
+      // ambient-noise false triggers.
+      const SENS_MAP = { 1: 0.025, 2: 0.016, 3: 0.009, 4: 0.005, 5: 0.003 };
       function effectiveThreshold() {
-        const base = SENS_MAP[appState.settings.sensitivity] || 0.005;
-        return Math.max(base, noiseFloor * 2.5);
+        const base = SENS_MAP[appState.settings.sensitivity] || 0.003;
+        return Math.max(base, noiseFloor * 2.0);
       }
       function rmsToDbPct(rms) {
         if (!(rms > 0)) return 0;
@@ -3091,7 +3097,7 @@
 
           const src = ctx.createMediaStreamSource(micStream);
           micGainNode = ctx.createGain();
-          micGainNode.gain.value = Math.min(8, Math.max(1, Number(appState.settings.micGain) || 4.5));
+          micGainNode.gain.value = Math.min(10, Math.max(1, Number(appState.settings.micGain) || 7.0));
           analyser = ctx.createAnalyser();
           analyser.fftSize = 2048;
           analyser.smoothingTimeConstant = 0;
@@ -3307,8 +3313,8 @@
         applySettingsUI();
       });
       $("#range-mic-gain").addEventListener("input", (e) => {
-        const prevGain = Number(appState.settings.micGain) || 4.5;
-        const nextGain = Math.min(8, Math.max(1, Number(e.target.value) || 4.5));
+        const prevGain = Number(appState.settings.micGain) || 7.0;
+        const nextGain = Math.min(10, Math.max(1, Number(e.target.value) || 7.0));
         appState.settings.micGain = nextGain;
         if (noiseFloor > 0 && prevGain > 0) noiseFloor *= nextGain / prevGain;
         if (micGainNode) micGainNode.gain.value = nextGain;
