@@ -2940,57 +2940,58 @@
         else if (currentView === "free") handleFreeNote(midi, freq, cents);
       }
 
-      /* ================= MICROPHONE PITCH DETECTION (Autocorrelation) ================= */
-      function autoCorrelate(buf, sampleRate, rmsThreshold) {
-        let size = buf.length;
+      /* ================= MICROPHONE PITCH DETECTION (YIN / CMNDF) ================= */
+      function detectPitchYIN(buf, sampleRate, rmsThreshold) {
+        const size = buf.length;
         let rms = 0;
         for (let i = 0; i < size; i++) rms += buf[i] * buf[i];
         rms = Math.sqrt(rms / size);
-        const meterPct = Math.min(100, Math.round(rms * 550));
+        const meterPct = Math.min(100, Math.round(rms * 600));
         $("#mic-meter").style.width = `${meterPct}%`;
 
         if (rms < rmsThreshold) return { freq: -1, rms };
 
-        // Trim leading/trailing low energy
-        let r1 = 0, r2 = size - 1;
-        const thres = rms * 0.25;
-        for (let i = 0; i < size / 2; i++) {
-          if (Math.abs(buf[i]) > thres) { r1 = i; break; }
-        }
-        for (let i = 1; i < size / 2; i++) {
-          if (Math.abs(buf[size - i]) > thres) { r2 = size - i; break; }
-        }
-        buf = buf.slice(r1, r2);
-        size = buf.length;
-        if (size < 64) return { freq: -1, rms };
-
-        const c = new Float32Array(size);
-        for (let i = 0; i < size; i++) {
+        const half = Math.floor(size / 2);
+        const minTau = Math.max(10, Math.floor(sampleRate / 1100)); // ~1100Hz upper
+        const maxTau = Math.min(half - 1, Math.ceil(sampleRate / 180)); // ~180Hz lower
+        const diff = new Float32Array(maxTau + 1);
+        for (let tau = 1; tau <= maxTau; tau++) {
           let sum = 0;
-          for (let j = 0; j < size - i; j++) sum += buf[j] * buf[j + i];
-          c[i] = sum;
+          for (let i = 0; i < half; i++) {
+            const d = buf[i] - buf[i + tau];
+            sum += d * d;
+          }
+          diff[tau] = sum;
         }
 
-        let d = 0;
-        while (d < size - 1 && c[d] > c[d + 1]) d++;
-        let maxVal = -1, maxPos = -1;
-        for (let i = d; i < size; i++) {
-          if (c[i] > maxVal) { maxVal = c[i]; maxPos = i; }
+        const cmndf = new Float32Array(maxTau + 1);
+        cmndf[0] = 1;
+        let runningSum = 0;
+        for (let tau = 1; tau <= maxTau; tau++) {
+          runningSum += diff[tau];
+          cmndf[tau] = runningSum > 0 ? (diff[tau] * tau) / runningSum : 1;
         }
-        if (maxPos <= 0 || c[0] === 0) return { freq: -1, rms };
-        const clarity = maxVal / c[0];
-        if (clarity < 0.72) return { freq: -1, rms };
 
-        // Parabolic interpolation
-        let T0 = maxPos;
-        if (T0 > 0 && T0 < size - 1) {
-          const x1 = c[T0 - 1], x2 = c[T0], x3 = c[T0 + 1];
-          const a = (x1 + x3 - 2 * x2) / 2;
-          const b = (x3 - x1) / 2;
-          if (a) T0 = T0 - b / (2 * a);
+        const threshold = 0.18;
+        let tauEst = -1;
+        for (let tau = minTau; tau <= maxTau; tau++) {
+          if (cmndf[tau] < threshold) {
+            while (tau + 1 <= maxTau && cmndf[tau + 1] < cmndf[tau]) tau++;
+            tauEst = tau;
+            break;
+          }
         }
-        const freq = sampleRate / T0;
-        if (freq < 180 || freq > 1100) return { freq: -1, rms };
+        if (tauEst === -1) return { freq: -1, rms };
+
+        // Parabolic interpolation for sub-sample precision
+        let betterTau = tauEst;
+        if (tauEst > 1 && tauEst < maxTau) {
+          const s0 = cmndf[tauEst - 1], s1 = cmndf[tauEst], s2 = cmndf[tauEst + 1];
+          const denom = 2 * (2 * s1 - s2 - s0);
+          if (denom !== 0) betterTau = tauEst + (s2 - s0) / denom;
+        }
+        const freq = sampleRate / betterTau;
+        if (!Number.isFinite(freq) || freq < 180 || freq > 1100) return { freq: -1, rms };
         return { freq, rms };
       }
 
@@ -3006,22 +3007,42 @@
           stopMic();
           return;
         }
+        if (!window.isSecureContext && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+          showToast("麥克風收音需要 HTTPS 安全網址（例如 GitHub Pages），請改用 https:// 網址開啟！");
+          return;
+        }
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          showToast("此瀏覽器不支援麥克風收音，可改用「輔助觸控模式」試玩！");
+          showToast("此瀏覽器不支援麥克風收音，請使用 iPad Safari 或切換「輔助觸控模式」！");
           return;
         }
         try {
-          ensureAudioCtx();
-          micStream = await navigator.mediaDevices.getUserMedia({
-            audio: {
-              echoCancellation: false,
-              noiseSuppression: false,
-              autoGainControl: false
+          const ctx = ensureAudioCtx();
+          try {
+            micStream = await navigator.mediaDevices.getUserMedia({
+              audio: {
+                echoCancellation: false,
+                noiseSuppression: false,
+                autoGainControl: false
+              }
+            });
+          } catch (constraintErr) {
+            // Fallback for older iPadOS Safari / Bluetooth mics rejecting raw constraints
+            if (constraintErr && (constraintErr.name === "OverconstrainedError" || constraintErr.name === "TypeError")) {
+              micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            } else {
+              throw constraintErr;
             }
-          });
-          const src = audioCtx.createMediaStreamSource(micStream);
-          analyser = audioCtx.createAnalyser();
+          }
+
+          // Re-resume AudioContext after iOS Safari permission sheet closes
+          if (ctx && ctx.state === "suspended") {
+            await ctx.resume().catch(() => {});
+          }
+
+          const src = ctx.createMediaStreamSource(micStream);
+          analyser = ctx.createAnalyser();
           analyser.fftSize = 2048;
+          analyser.smoothingTimeConstant = 0;
           micBuffer = new Float32Array(analyser.fftSize);
           src.connect(analyser);
 
@@ -3029,15 +3050,18 @@
           $("#btn-mic").classList.add("listening");
           $("#btn-mic-text").textContent = "停止收音（正在聽鋼琴...）";
           $("#heard-pill").textContent = "收音中...";
-          showToast("麥克風已開啟！請彈出你的鋼琴吧 🎹");
+          showToast("麥克風已開啟！對著鋼琴彈一個音，看看音量條有沒有跳動 🎹");
 
-          const sensMap = { 1: 0.042, 2: 0.028, 3: 0.018, 4: 0.011, 5: 0.007 };
+          const sensMap = { 1: 0.042, 2: 0.028, 3: 0.016, 4: 0.010, 5: 0.006 };
 
           const loop = () => {
             if (!isListening) return;
+            if (ctx && ctx.state === "suspended") {
+              ctx.resume().catch(() => {});
+            }
             analyser.getFloatTimeDomainData(micBuffer);
-            const thres = sensMap[appState.settings.sensitivity] || 0.018;
-            const { freq, rms } = autoCorrelate(micBuffer, audioCtx.sampleRate, thres);
+            const thres = sensMap[appState.settings.sensitivity] || 0.016;
+            const { freq, rms } = detectPitchYIN(micBuffer, ctx.sampleRate, thres);
 
             if (freq > 0) {
               const { midi, cents } = freqToMidiAndCents(freq);
@@ -3048,7 +3072,7 @@
                 stableFrames = 1;
               }
               const now = performance.now();
-              const isNewAttack = (midi !== lastTriggeredMidi) || (now - lastTriggerMs > 620) || (rms > rmsPrev * 1.65 && now - lastTriggerMs > 230);
+              const isNewAttack = (midi !== lastTriggeredMidi) || (now - lastTriggerMs > 600) || (rms > rmsPrev * 1.55 && now - lastTriggerMs > 220);
               if (stableFrames >= 3 && isNewAttack && NOTE_BY_MIDI[midi]) {
                 lastTriggeredMidi = midi;
                 lastTriggerMs = now;
@@ -3066,7 +3090,16 @@
           };
           micRaf = requestAnimationFrame(loop);
         } catch (err) {
-          showToast("無法開啟麥克風，請在 iPad 設定允許 Safari 使用麥克風！");
+          const name = err && err.name ? err.name : "";
+          if (name === "NotAllowedError" || name === "PermissionDeniedError") {
+            showToast("麥克風權限被拒絕，請在 iPad「設定 → Safari → 麥克風」改為允許！");
+          } else if (name === "NotFoundError" || name === "DevicesNotFoundError") {
+            showToast("找不到可用的麥克風裝置，請確認裝置連接後再試一次。");
+          } else if (name === "NotReadableError" || name === "TrackStartError") {
+            showToast("麥克風正被其他 App 佔用中，請先關閉後再試一次！");
+          } else {
+            showToast(`無法開啟麥克風（${name || "未知錯誤"}），請確認權限或重新整理頁面。`);
+          }
         }
       }
 
