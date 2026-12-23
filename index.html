@@ -504,12 +504,23 @@
     }
 
     .meter-wrap {
+      position: relative;
       width: 68px;
       height: 10px;
       border-radius: var(--radius-pill);
       background: #EAEFF4;
       overflow: hidden;
       border: 1px solid #DCE3EB;
+    }
+    .meter-threshold {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      margin-left: -1px;
+      background: #1F2937;
+      opacity: 0.75;
+      pointer-events: none;
     }
 
     .meter-fill {
@@ -1807,6 +1818,7 @@
       <div class="audio-status-group">
         <div class="meter-wrap" title="麥克風音量" aria-label="麥克風音量">
           <div class="meter-fill" id="mic-meter"></div>
+          <div class="meter-threshold" id="mic-meter-threshold" title="收音門檻"></div>
         </div>
         <div class="heard-pill" id="heard-pill">等待彈奏...</div>
       </div>
@@ -2042,7 +2054,15 @@
           <strong>麥克風收音靈敏度</strong>
           <span id="sens-desc">標準（適合安靜房間的鋼琴／電子琴）</span>
         </div>
-        <input type="range" id="range-sensitivity" min="1" max="5" step="1" value="3" style="width:130px; accent-color:var(--coral);" />
+        <input type="range" id="range-sensitivity" min="1" max="5" step="1" value="4" style="width:130px; accent-color:var(--coral);" />
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label">
+          <strong>麥克風增益</strong>
+          <span id="gain-desc">3.0 倍（正常彈奏收不到時調高，環境吵雜誤判時調低）</span>
+        </div>
+        <input type="range" id="range-mic-gain" min="1" max="6" step="0.5" value="3" style="width:130px; accent-color:var(--coral);" />
       </div>
     </div>
   </div>
@@ -2304,7 +2324,8 @@
           showSolfege: true,
           showJianpu: true,
           assistMode: false, // false = 純收音模式 (default)
-          sensitivity: 3
+          sensitivity: 4,
+          micGain: 3
         }
       };
 
@@ -2314,10 +2335,13 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return structuredClone(defaultState);
           const parsed = JSON.parse(raw);
+          const settings = { ...defaultState.settings, ...(parsed.settings || {}) };
+          settings.sensitivity = Math.min(5, Math.max(1, Math.round(Number(settings.sensitivity) || 4)));
+          settings.micGain = Math.min(6, Math.max(1, Number(settings.micGain) || 3));
           return {
             stars: parsed.stars || {},
             highScore: Number(parsed.highScore) || 0,
-            settings: { ...defaultState.settings, ...(parsed.settings || {}) }
+            settings
           };
         } catch {
           return structuredClone(defaultState);
@@ -2355,7 +2379,23 @@
       // Audio state
       let audioCtx = null;
       let micStream = null;
+      let micGainNode = null;
       let analyser = null;
+      let noiseFloor = 0;
+      let calibratingUntil = 0;
+      let calibrationSamples = [];
+      // Thresholds are post-gain RMS values. With the default 3x mic gain and
+      // sensitivity 4 (0.010), the input-equivalent threshold is ~0.0033,
+      // about 4.8x more sensitive than the old default (gain 1x, 0.016).
+      const SENS_MAP = { 1: 0.042, 2: 0.028, 3: 0.016, 4: 0.010, 5: 0.006 };
+      function effectiveThreshold() {
+        const base = SENS_MAP[appState.settings.sensitivity] || 0.010;
+        return Math.max(base, noiseFloor * 3);
+      }
+      function rmsToDbPct(rms) {
+        if (!(rms > 0)) return 0;
+        return Math.max(0, Math.min(100, ((20 * Math.log10(rms) + 60) / 60) * 100));
+      }
       let micBuffer = null;
       let micRaf = null;
       let isListening = false;
@@ -2946,8 +2986,9 @@
         let rms = 0;
         for (let i = 0; i < size; i++) rms += buf[i] * buf[i];
         rms = Math.sqrt(rms / size);
-        const meterPct = Math.min(100, Math.round(rms * 600));
-        $("#mic-meter").style.width = `${meterPct}%`;
+        $("#mic-meter").style.width = `${rmsToDbPct(rms).toFixed(1)}%`;
+        const marker = $("#mic-meter-threshold");
+        if (marker && Number.isFinite(rmsThreshold)) marker.style.left = `${rmsToDbPct(rmsThreshold).toFixed(1)}%`;
 
         if (rms < rmsThreshold) return { freq: -1, rms };
 
@@ -3040,19 +3081,26 @@
           }
 
           const src = ctx.createMediaStreamSource(micStream);
+          micGainNode = ctx.createGain();
+          micGainNode.gain.value = Math.min(6, Math.max(1, Number(appState.settings.micGain) || 3));
           analyser = ctx.createAnalyser();
           analyser.fftSize = 2048;
           analyser.smoothingTimeConstant = 0;
           micBuffer = new Float32Array(analyser.fftSize);
-          src.connect(analyser);
+          src.connect(micGainNode);
+          micGainNode.connect(analyser);
 
           isListening = true;
+          noiseFloor = 0;
+          calibrationSamples = [];
+          calibratingUntil = performance.now() + 1000;
+          lastStableMidi = null;
+          stableFrames = 0;
+          lastTriggeredMidi = null;
           $("#btn-mic").classList.add("listening");
           $("#btn-mic-text").textContent = "停止收音（正在聽鋼琴...）";
-          $("#heard-pill").textContent = "收音中...";
-          showToast("麥克風已開啟！對著鋼琴彈一個音，看看音量條有沒有跳動 🎹");
-
-          const sensMap = { 1: 0.042, 2: 0.028, 3: 0.016, 4: 0.010, 5: 0.006 };
+          $("#heard-pill").textContent = "校準環境噪音中，請先不要彈琴…";
+          showToast("麥克風已開啟！先安靜 1 秒校準環境噪音，之後再彈鋼琴 🎹");
 
           const loop = () => {
             if (!isListening) return;
@@ -3060,8 +3108,23 @@
               ctx.resume().catch(() => {});
             }
             analyser.getFloatTimeDomainData(micBuffer);
-            const thres = sensMap[appState.settings.sensitivity] || 0.016;
-            const { freq, rms } = detectPitchYIN(micBuffer, ctx.sampleRate, thres);
+            if (performance.now() < calibratingUntil) {
+              // Measure ambient RMS only; never trigger notes while calibrating.
+              const { rms } = detectPitchYIN(micBuffer, ctx.sampleRate, Infinity);
+              calibrationSamples.push(rms);
+              rmsPrev = rms;
+              micRaf = requestAnimationFrame(loop);
+              return;
+            }
+            if (calibrationSamples.length) {
+              const sorted = [...calibrationSamples].sort((a, b) => a - b);
+              noiseFloor = sorted[Math.floor(sorted.length / 2)] || 0;
+              calibrationSamples = [];
+              $("#heard-pill").textContent = "收音中...";
+              showToast("校準完成！現在對著鋼琴彈一個音試試看 🎹");
+            }
+            const effThres = effectiveThreshold();
+            const { freq, rms } = detectPitchYIN(micBuffer, ctx.sampleRate, effThres);
 
             if (freq > 0) {
               const { midi, cents } = freqToMidiAndCents(freq);
@@ -3072,7 +3135,7 @@
                 stableFrames = 1;
               }
               const now = performance.now();
-              const isNewAttack = (midi !== lastTriggeredMidi) || (now - lastTriggerMs > 600) || (rms > rmsPrev * 1.55 && now - lastTriggerMs > 220);
+              const isNewAttack = (midi !== lastTriggeredMidi) || (now - lastTriggerMs > 600) || (rms > rmsPrev * 1.35 && rms > effThres * 1.2 && now - lastTriggerMs > 220);
               if (stableFrames >= 3 && isNewAttack && NOTE_BY_MIDI[midi]) {
                 lastTriggeredMidi = midi;
                 lastTriggerMs = now;
@@ -3081,7 +3144,7 @@
             } else {
               lastStableMidi = null;
               stableFrames = 0;
-              if (rms < thres * 0.6) {
+              if (rms < effThres * 0.6) {
                 lastTriggeredMidi = null;
               }
             }
@@ -3105,6 +3168,10 @@
 
       function stopMic() {
         isListening = false;
+        noiseFloor = 0;
+        calibratingUntil = 0;
+        calibrationSamples = [];
+        micGainNode = null;
         cancelAnimationFrame(micRaf);
         if (micStream) {
           micStream.getTracks().forEach(t => t.stop());
@@ -3181,6 +3248,8 @@
         $("#sw-jianpu").classList.toggle("on", s.showJianpu);
         $("#sw-assist").classList.toggle("on", s.assistMode);
         $("#range-sensitivity").value = s.sensitivity;
+        $("#range-mic-gain").value = s.micGain;
+        $("#gain-desc").textContent = `${Number(s.micGain).toFixed(1)} 倍（正常彈奏收不到時調高，環境吵雜誤判時調低）`;
 
         const sensLabels = { 1: "偏低（環境吵雜時）", 2: "略低", 3: "標準（適合安靜房間）", 4: "靈敏（距離較遠）", 5: "超靈敏（輕輕彈也聽得到）" };
         $("#sens-desc").textContent = sensLabels[s.sensitivity];
@@ -3225,6 +3294,15 @@
       $("#sw-assist").addEventListener("click", () => { appState.settings.assistMode = !appState.settings.assistMode; saveState(); applySettingsUI(); });
       $("#range-sensitivity").addEventListener("input", (e) => {
         appState.settings.sensitivity = Number(e.target.value);
+        saveState();
+        applySettingsUI();
+      });
+      $("#range-mic-gain").addEventListener("input", (e) => {
+        const prevGain = Number(appState.settings.micGain) || 3;
+        const nextGain = Math.min(6, Math.max(1, Number(e.target.value) || 3));
+        appState.settings.micGain = nextGain;
+        if (noiseFloor > 0 && prevGain > 0) noiseFloor *= nextGain / prevGain;
+        if (micGainNode) micGainNode.gain.value = nextGain;
         saveState();
         applySettingsUI();
       });
