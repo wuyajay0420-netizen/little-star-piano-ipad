@@ -1,0 +1,17 @@
+{
+  "name": "小星星鋼琴冒險",
+  "short_name": "小星星鋼琴",
+  "description": "專為 8 歲初學者與 iPad 譜架設計的鋼琴互動學習冒險",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF8EC",
+  "theme_color": "#FFF7EA",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

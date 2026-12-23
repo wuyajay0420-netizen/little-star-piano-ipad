@@ -1,0 +1,3260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="小星星鋼琴" />
+  <meta name="theme-color" content="#FFF7EA" />
+  <meta name="description" content="專為 8 歲初學者與 iPad 譜架設計的鋼琴互動學習冒險，支援麥克風即時聽音與五線譜發光琴鍵指引。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FF7857'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white'%3E%E2%99%AB%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <title>小星星鋼琴冒險｜iPad 最佳化版</title>
+  <style>
+    :root {
+      --bg-cream: #FFF8EC;
+      --bg-peach: #FFF0DC;
+      --bg-mint: #E8F7F0;
+      --card: #FFFFFF;
+      --card-soft: #FFFBF4;
+      --border: #EFE5D6;
+      --border-strong: #E4D5C0;
+      --text: #1F2937;
+      --text-muted: #5B6472;
+      --text-light: #8A93A2;
+      --coral: #FF7857;
+      --coral-dark: #EB5E3C;
+      --coral-soft: #FFF0EB;
+      --gold: #F5A623;
+      --gold-soft: #FFF6DD;
+      --mint: #10B981;
+      --mint-dark: #059669;
+      --mint-soft: #E6F8F1;
+      --sky: #2B8AE8;
+      --sky-soft: #EAF4FF;
+      --berry: #EC4899;
+      --berry-soft: #FDF0F6;
+      --violet: #8B5CF6;
+      --violet-soft: #F3EEFF;
+      --navy: #1E293B;
+      --shadow-sm: 0 4px 12px rgba(130, 96, 52, 0.06);
+      --shadow-md: 0 10px 28px rgba(130, 96, 52, 0.09);
+      --shadow-lg: 0 18px 42px rgba(130, 96, 52, 0.14);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --radius-pill: 999px;
+      --font-sans: "PingFang TC", "Noto Sans TC", "Hiragino Sans", "Microsoft JhengHei", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --scale-ui: 1;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+    }
+
+    body.stand-mode {
+      --scale-ui: 1.14;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: calc(16px * var(--scale-ui));
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, #FFF3DA 0%, transparent 42%),
+        radial-gradient(circle at 90% 18%, #E7F6F5 0%, transparent 45%),
+        radial-gradient(circle at 80% 90%, #E6F7EB 0%, transparent 46%),
+        radial-gradient(circle at 18% 85%, #FFF1E3 0%, transparent 45%),
+        var(--bg-cream);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      padding-bottom: calc(16px + var(--safe-bottom));
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--sky);
+      outline-offset: 2px;
+    }
+
+    /* ================= HEADER ================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 250, 240, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(235, 222, 200, 0.85);
+      padding: calc(10px + var(--safe-top)) calc(18px + var(--safe-right)) 10px calc(18px + var(--safe-left));
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: "brand nav actions";
+      align-items: center;
+      gap: 12px 16px;
+    }
+
+    .brand {
+      grid-area: brand;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #FF9566, #FF6D4C);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(255, 114, 79, 0.28);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .main-nav {
+      grid-area: nav;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #FFF1C9;
+      border: 1px solid #F6E2A8;
+      border-radius: var(--radius-pill);
+      padding: 5px;
+      justify-self: center;
+      max-width: 100%;
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #3E3A30;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+    }
+
+    .nav-tab:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .nav-tab.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(30, 41, 59, 0.22);
+    }
+
+    .nav-tab svg {
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      grid-area: actions;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-self: end;
+      flex-wrap: nowrap;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-soft);
+      border: 1px solid #F6DC92;
+      color: #9A5B00;
+      font-weight: 800;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--mint-soft);
+      border: 1px solid #BCEAD7;
+      color: var(--mint-dark);
+      font-weight: 700;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .mode-pill.assist {
+      background: var(--sky-soft);
+      border-color: #BBD8FB;
+      color: #1D64B8;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      transition: all 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--card-soft);
+      color: var(--text);
+    }
+
+    .icon-btn.active {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #fff;
+    }
+
+    .icon-btn.help {
+      color: var(--coral);
+      border-color: #F8C9BA;
+      background: #FFF9F7;
+    }
+
+    /* Compact single-row header on iPad Landscape (940px–1200px) */
+    @media (min-width: 940px) and (max-width: 1200px) {
+      .app-header {
+        padding: calc(7px + var(--safe-top)) calc(14px + var(--safe-right)) 7px calc(14px + var(--safe-left));
+      }
+      .header-inner {
+        gap: 8px 10px;
+      }
+      .brand-icon {
+        width: 40px;
+        height: 40px;
+      }
+      .brand-title {
+        font-size: 1.02rem;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .nav-tab {
+        min-height: 40px;
+        padding: 6px 12px;
+        font-size: 0.88rem;
+        gap: 5px;
+      }
+      .stat-pill, .mode-pill {
+        min-height: 38px;
+        padding: 5px 10px;
+        font-size: 0.84rem;
+      }
+      .icon-btn {
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+    /* Responsive iPad Portrait Header — ZERO clipping, ZERO horizontal scrollbar */
+    @media (max-width: 939px) {
+      .header-inner {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "brand actions"
+          "nav nav";
+        gap: 10px 12px;
+      }
+
+      .main-nav {
+        width: 100%;
+        justify-self: stretch;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        padding: 5px;
+      }
+
+      .nav-tab {
+        width: 100%;
+        padding: 9px 8px;
+        min-height: 46px;
+        font-size: 0.96rem;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .audio-bar {
+        gap: 8px;
+      }
+      .audio-label {
+        display: none;
+      }
+      .btn-mic {
+        padding: 8px 14px;
+        font-size: 0.86rem;
+        min-height: 42px;
+      }
+      .btn-midi {
+        padding: 8px 12px;
+        font-size: 0.84rem;
+        min-height: 42px;
+      }
+      .meter-wrap {
+        width: 48px;
+      }
+      .heard-pill {
+        min-width: 98px;
+        font-size: 0.84rem;
+        padding: 5px 10px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .app-header {
+        padding: calc(8px + var(--safe-top)) 12px 8px;
+      }
+      .brand-icon {
+        width: 40px;
+        height: 40px;
+      }
+      .brand-title {
+        font-size: 1.02rem;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .mode-pill span.mode-label-full {
+        display: none;
+      }
+      .mode-pill span.mode-label-short {
+        display: inline;
+      }
+      .nav-tab {
+        flex-direction: column;
+        gap: 2px;
+        padding: 7px 4px;
+        font-size: 0.78rem;
+        min-height: 48px;
+      }
+      .stat-pill {
+        padding: 5px 10px;
+        font-size: 0.85rem;
+      }
+      .mode-pill {
+        padding: 5px 10px;
+        font-size: 0.8rem;
+      }
+      .icon-btn {
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+    .mode-label-short {
+      display: none;
+    }
+
+    /* ================= AUDIO BAR ================= */
+    .audio-bar-wrap {
+      background: rgba(255, 255, 255, 0.78);
+      border-bottom: 1px solid rgba(235, 222, 200, 0.7);
+      padding: 10px calc(18px + var(--safe-right)) 10px calc(18px + var(--safe-left));
+    }
+
+    .audio-bar {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 12px;
+    }
+
+    .audio-label {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .btn-mic {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 5px 14px rgba(16, 185, 129, 0.28);
+      transition: transform 0.12s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-mic:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 7px 18px rgba(16, 185, 129, 0.34);
+    }
+
+    .btn-mic.listening {
+      background: linear-gradient(135deg, #EF4444, #DC2626);
+      box-shadow: 0 5px 16px rgba(239, 68, 68, 0.34);
+      animation: pulse-mic 1.8s infinite;
+    }
+
+    @keyframes pulse-mic {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.36); }
+      50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    }
+
+    .btn-midi {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 46px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.16s ease;
+    }
+
+    .btn-midi:hover {
+      background: var(--card-soft);
+    }
+
+    .btn-midi.connected {
+      background: var(--violet-soft);
+      border-color: #C4B5FD;
+      color: #5B21B6;
+    }
+
+    .audio-status-group {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .meter-wrap {
+      width: 68px;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: #EAEFF4;
+      overflow: hidden;
+      border: 1px solid #DCE3EB;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #10B981, #F5A623, #EF4444);
+      transition: width 0.06s linear;
+    }
+
+    .heard-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      min-width: 118px;
+      justify-content: center;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: #F1F5F9;
+      color: #475569;
+      font-weight: 800;
+      font-size: 0.92rem;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .heard-pill.active {
+      background: var(--mint-soft);
+      color: var(--mint-dark);
+      box-shadow: inset 0 0 0 1.5px #86EFAC;
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .main-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px calc(18px + var(--safe-right)) 32px calc(18px + var(--safe-left));
+    }
+
+    .view {
+      display: none;
+      animation: fade-in 0.22s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= LEARNING MAP VIEW ================= */
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 28px 34px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .hero-img-wrap {
+      width: 220px;
+      height: 220px;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #FFF6E6;
+      border: 2px solid #F6E6CE;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: #FFF0C8;
+      color: #925600;
+      font-weight: 800;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: #162032;
+    }
+
+    .hero-desc {
+      margin: 0 0 20px;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 62ch;
+    }
+
+    .hero-desc strong {
+      color: #1F2937;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 12px 26px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #FF8A65, #FF6B4A);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 1.02rem;
+      box-shadow: 0 8px 20px rgba(255, 107, 74, 0.30);
+      transition: transform 0.14s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(255, 107, 74, 0.36);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      background: #FFF9E6;
+      border: 1.5px solid #F2DFAC;
+      color: #5C491F;
+      font-weight: 800;
+      font-size: 0.98rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #FFF2CC;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-sm);
+      padding: 18px 20px;
+      text-align: center;
+    }
+
+    .stat-card-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-card-value {
+      font-size: clamp(1.8rem, 3vw, 2.3rem);
+      font-weight: 900;
+      line-height: 1.1;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .stat-card-value .denom {
+      font-size: 1.05rem;
+      color: #8A93A2;
+      font-weight: 700;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 4px 16px;
+    }
+
+    .section-title {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #162032;
+    }
+
+    .link-danger {
+      color: #7D8796;
+      font-size: 0.92rem;
+      font-weight: 700;
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .link-danger:hover {
+      background: #FEE2E2;
+      color: #B91C1C;
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (min-width: 1120px) {
+      .levels-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 22px 18px;
+        gap: 18px;
+      }
+      .hero-img-wrap {
+        width: 168px;
+        height: 168px;
+        margin: 0 auto;
+      }
+      .hero-btns {
+        justify-content: center;
+      }
+      .stats-row {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+      }
+      .stat-card {
+        padding: 14px 8px;
+      }
+      .levels-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .level-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-sm);
+      padding: 20px 22px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .level-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #F4C4A4;
+    }
+
+    .level-card.completed {
+      border-color: #A7F3D0;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F6FEFA 100%);
+    }
+
+    .level-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .level-badge.basic {
+      background: #E8F4FF;
+      color: #1D68B8;
+    }
+
+    .level-badge.song {
+      background: #FCEBF3;
+      color: #BE2C71;
+    }
+
+    .level-stars {
+      display: inline-flex;
+      gap: 3px;
+      color: #E2E8F0;
+    }
+
+    .level-stars .filled {
+      color: #F5A623;
+    }
+
+    .level-body {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .level-icon {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .level-info {
+      min-width: 0;
+    }
+
+    .level-title {
+      margin: 0 0 4px;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #162032;
+      line-height: 1.3;
+    }
+
+    .level-desc {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .level-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid #F3ECE0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #7D8796;
+    }
+
+    .level-cta {
+      color: #374151;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ================= PRACTICE ROOM (iPad One-Screen Fit) ================= */
+    .practice-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .practice-topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-sm);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+    }
+
+    .practice-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .btn-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: #F6F2EB;
+      border: 1px solid var(--border-strong);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #334155;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .btn-chip:hover {
+      background: #EFE7D9;
+    }
+
+    .btn-chip.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .practice-heading {
+      min-width: 0;
+    }
+
+    .practice-heading h2 {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: #162032;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .practice-heading p {
+      margin: 2px 0 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .practice-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 12px;
+      background: #F1E9DC;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10B981, #34D399);
+      border-radius: inherit;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    /* Staff Card */
+    .staff-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow-md);
+      padding: 14px 20px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .staff-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .target-callout {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--coral-soft);
+      border: 1.5px solid #FCC8BA;
+      border-radius: var(--radius-pill);
+      padding: 6px 16px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: #C2410C;
+    }
+
+    .target-callout .finger-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--coral);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+    }
+
+    .feedback-banner {
+      font-weight: 800;
+      font-size: 0.96rem;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: #F4F6F9;
+      color: var(--text-muted);
+      transition: all 0.16s ease;
+    }
+
+    .feedback-banner.correct {
+      background: var(--mint-soft);
+      color: var(--mint-dark);
+    }
+
+    .feedback-banner.wrong {
+      background: #FEE2E2;
+      color: #B91C1C;
+    }
+
+    .staff-svg-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 196px;
+    }
+
+    .staff-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      max-height: 235px;
+      display: block;
+    }
+
+    /* ================= VISUAL PIANO KEYBOARD ================= */
+    .keyboard-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow-md);
+      padding: 16px 16px 18px;
+    }
+
+    .keyboard-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .legend-dots {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .piano-wrap {
+      width: 100%;
+      position: relative;
+      height: clamp(185px, 27dvh, 250px);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .white-keys {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      height: 100%;
+    }
+
+    .piano-key.white {
+      position: relative;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF7 84%, #F2EAE0 100%);
+      border: 2px solid #DDD1BF;
+      border-bottom-width: 6px;
+      border-radius: 0 0 14px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 10px 2px 12px;
+      transition: transform 0.08s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .piano-key.white.middle-c::before {
+      content: "★";
+      position: absolute;
+      bottom: 62px;
+      font-size: 0.95rem;
+      color: var(--coral);
+    }
+
+    .piano-key.white .key-solfege {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #1F2937;
+      line-height: 1.1;
+    }
+
+    .piano-key.white .key-note {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #7D8796;
+      margin-top: 2px;
+    }
+
+    .piano-key.white .key-color-bar {
+      position: absolute;
+      top: 0;
+      left: 6px;
+      right: 6px;
+      height: 5px;
+      border-radius: 0 0 6px 6px;
+      opacity: 0.75;
+    }
+
+    .piano-key.white.target {
+      background: linear-gradient(180deg, #FFF1EA 0%, #FFD6C7 100%);
+      border-color: var(--coral);
+      box-shadow: 0 0 0 4px rgba(255, 120, 87, 0.28), inset 0 -4px 12px rgba(255, 107, 74, 0.18);
+      transform: translateY(1px);
+      z-index: 2;
+    }
+
+    .piano-key.white.heard-correct {
+      background: linear-gradient(180deg, #DCFCE7 0%, #86EFAC 100%);
+      border-color: var(--mint-dark);
+      transform: translateY(3px);
+      border-bottom-width: 3px;
+    }
+
+    .piano-key.white.heard-wrong {
+      background: linear-gradient(180deg, #FEE2E2 0%, #FCA5A5 100%);
+      border-color: #DC2626;
+      animation: key-shake 0.28s ease;
+    }
+
+    .piano-key.white.heard-free {
+      background: linear-gradient(180deg, #E0F2FE 0%, #93C5FD 100%);
+      border-color: var(--sky);
+      transform: translateY(3px);
+      border-bottom-width: 3px;
+    }
+
+    .black-keys-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      pointer-events: none;
+    }
+
+    .piano-key.black {
+      position: absolute;
+      top: 0;
+      width: 5.2%;
+      height: 100%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #334155 0%, #1E293B 75%, #0F172A 100%);
+      border: 2px solid #0F172A;
+      border-bottom-width: 5px;
+      border-radius: 0 0 10px 10px;
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 8px;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.68rem;
+      font-weight: 800;
+      box-shadow: 0 6px 12px rgba(15, 23, 42, 0.28);
+      z-index: 4;
+      transition: transform 0.08s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .piano-key.black.target {
+      background: linear-gradient(180deg, #FF9966 0%, #FF5E3A 100%);
+      border-color: #C2410C;
+      box-shadow: 0 0 0 4px rgba(255, 120, 87, 0.45), 0 6px 16px rgba(255, 94, 58, 0.45);
+    }
+
+    .piano-key.black.heard-correct {
+      background: linear-gradient(180deg, #34D399 0%, #059669 100%);
+      border-color: #065F46;
+      transform: translateX(-50%) translateY(2px);
+    }
+
+    .piano-key.black.heard-wrong {
+      background: linear-gradient(180deg, #F87171 0%, #DC2626 100%);
+      border-color: #991B1B;
+    }
+
+    .piano-key.black.heard-free {
+      background: linear-gradient(180deg, #60A5FA 0%, #2563EB 100%);
+      border-color: #1E40AF;
+      transform: translateX(-50%) translateY(2px);
+    }
+
+    .finger-bubble {
+      position: absolute;
+      bottom: 86px;
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      border-radius: var(--radius-pill);
+      background: var(--coral);
+      color: #FFFFFF;
+      font-size: 1.02rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 5px 12px rgba(235, 94, 60, 0.4);
+      animation: bounce-bubble 0.9s ease-in-out infinite;
+      z-index: 6;
+    }
+
+    .piano-key.black .finger-bubble {
+      bottom: auto;
+      top: 12px;
+      min-width: 28px;
+      height: 28px;
+      font-size: 0.9rem;
+      background: #FFF;
+      color: #C2410C;
+    }
+
+    @keyframes bounce-bubble {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-7px); }
+    }
+
+    @keyframes key-shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    /* Compact Landscape tuning on iPad (1024x768) so Staff + Keyboard fit on ONE screen */
+    @media (min-width: 760px) and (max-height: 820px) {
+      .audio-bar-wrap {
+        padding: 6px calc(16px + var(--safe-right)) 6px calc(16px + var(--safe-left));
+      }
+      .btn-mic, .btn-midi {
+        min-height: 38px;
+        padding: 6px 14px;
+        font-size: 0.88rem;
+      }
+      .heard-pill {
+        min-height: 34px;
+        padding: 4px 12px;
+        font-size: 0.86rem;
+      }
+      .main-container {
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+      .practice-shell, .game-shell {
+        gap: 9px;
+      }
+      .practice-topbar, .game-top {
+        padding: 8px 14px;
+      }
+      .practice-topbar .btn-chip, .game-top .btn-chip, .game-top .btn-primary {
+        min-height: 36px;
+        padding: 5px 11px;
+        font-size: 0.84rem;
+      }
+      .progress-strip {
+        padding: 6px 14px;
+      }
+      .staff-card {
+        padding: 8px 16px 8px;
+      }
+      .staff-header {
+        margin-bottom: 2px;
+      }
+      .staff-svg-wrap {
+        min-height: 145px;
+      }
+      .staff-svg-wrap svg {
+        max-height: 170px;
+      }
+      .game-stage {
+        padding: 12px 16px;
+      }
+      .game-prompt {
+        font-size: 1.08rem;
+        margin-bottom: 4px;
+      }
+      .game-staff-box {
+        max-width: 300px;
+        margin-bottom: 6px;
+      }
+      .game-staff-box svg {
+        max-height: 148px;
+        margin: 0 auto;
+      }
+      .free-readout {
+        padding: 12px 18px;
+        margin-bottom: 10px;
+        gap: 14px;
+      }
+      .big-note-display {
+        padding: 12px;
+      }
+      #free-staff-wrap svg {
+        max-height: 140px;
+        margin: 0 auto;
+        display: block;
+      }
+      .keyboard-card {
+        padding: 10px 14px 12px;
+      }
+      .keyboard-legend {
+        margin-bottom: 8px;
+        font-size: 0.82rem;
+      }
+      .piano-wrap {
+        height: 178px;
+      }
+      .piano-key.white.middle-c::before {
+        bottom: 54px;
+      }
+      .finger-bubble {
+        bottom: 72px;
+      }
+    }
+
+    /* ================= MINI GAMES VIEW ================= */
+    .game-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .game-top {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-sm);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .game-mode-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .game-stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mini-stat {
+      background: #FFF9EE;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #1F2937;
+    }
+
+    .game-stage {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow-md);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .game-prompt {
+      margin: 0 0 10px;
+      font-size: 1.28rem;
+      font-weight: 900;
+      color: #162032;
+    }
+
+    .game-staff-box {
+      max-width: 440px;
+      margin: 0 auto 12px;
+    }
+
+    /* ================= FREE PLAY VIEW ================= */
+    .free-readout {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow-md);
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .free-readout {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .big-note-display {
+      text-align: center;
+      background: #FFF8EE;
+      border: 1.5px solid #F3E4CB;
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .big-note-solfege {
+      font-size: clamp(2.8rem, 6vw, 4rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--coral-dark);
+    }
+
+    .big-note-meta {
+      margin-top: 6px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .tuner-bar {
+      position: relative;
+      height: 14px;
+      margin: 14px auto 6px;
+      max-width: 280px;
+      background: linear-gradient(90deg, #FCA5A5 0%, #FDE68A 28%, #86EFAC 50%, #FDE68A 72%, #FCA5A5 100%);
+      border-radius: var(--radius-pill);
+    }
+
+    .tuner-needle {
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      width: 6px;
+      height: 22px;
+      border-radius: 3px;
+      background: #1E293B;
+      transform: translateX(-50%);
+      transition: left 0.08s ease;
+    }
+
+    .history-ribbon {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 46px;
+      align-items: center;
+    }
+
+    .history-chip {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1E40AF;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fade-in 0.16s ease;
+    }
+
+    .modal-card {
+      width: min(560px, 100%);
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: 26px;
+      box-shadow: var(--shadow-lg);
+      padding: 24px 26px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #F1F5F9;
+      color: #475569;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    .modal-title {
+      margin: 0 42px 14px 0;
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: #162032;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid #F1EAE0;
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+    }
+
+    .setting-label strong {
+      display: block;
+      font-size: 0.98rem;
+      color: #1E293B;
+    }
+
+    .setting-label span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .switch-btn {
+      width: 56px;
+      height: 32px;
+      border-radius: var(--radius-pill);
+      background: #CBD5E1;
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.18s ease;
+    }
+
+    .switch-btn::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      transition: transform 0.18s ease;
+    }
+
+    .switch-btn.on {
+      background: var(--mint);
+    }
+
+    .switch-btn.on::after {
+      transform: translateX(24px);
+    }
+
+    .info-box {
+      background: #FFF9EE;
+      border: 1px solid #F2DFAC;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #4A3D22;
+      margin: 12px 0;
+    }
+
+    .info-box ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .celebrate-stars {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      font-size: 2.8rem;
+      margin: 12px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(22px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      z-index: 120;
+      background: #1E293B;
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.24s ease, opacity 0.24s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -16px;
+      width: 10px;
+      height: 14px;
+      border-radius: 3px;
+      z-index: 110;
+      pointer-events: none;
+      animation: confetti-fall 1.8s linear forwards;
+    }
+
+    @keyframes confetti-fall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0.2;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= TOP HEADER ================= -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">小星星鋼琴冒險</h1>
+          <p class="brand-sub">三年級專屬・iPad 譜架大字版</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="主要導覽">
+        <button class="nav-tab active" data-view="map" id="tab-map">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" y1="3" x2="9" y2="18"></line><line x1="15" y1="6" x2="15" y2="21"></line></svg>
+          <span>學習地圖</span>
+        </button>
+        <button class="nav-tab" data-view="practice" id="tab-practice">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+          <span>練習室</span>
+        </button>
+        <button class="nav-tab" data-view="game" id="tab-game">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"></path></svg>
+          <span>小遊戲</span>
+        </button>
+        <button class="nav-tab" data-view="free" id="tab-free">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="6" y1="5" x2="6" y2="13"></line><line x1="10" y1="5" x2="10" y2="13"></line><line x1="14" y1="5" x2="14" y2="13"></line><line x1="18" y1="5" x2="18" y2="13"></line></svg>
+          <span>自由彈奏</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="stat-pill" title="已收集星星">
+          <span>⭐</span>
+          <span id="header-stars">0</span>
+        </div>
+        <button class="mode-pill" id="btn-toggle-mode" title="切換純收音模式或輔助觸控模式">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+          <span class="mode-label-full" id="mode-label-full">純收音模式</span>
+          <span class="mode-label-short" id="mode-label-short">純收音</span>
+        </button>
+        <button class="icon-btn" id="btn-stand-mode" title="切換譜架放大模式">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"></path><path d="M9 20h6"></path><path d="M12 4v16"></path></svg>
+        </button>
+        <button class="icon-btn help" id="btn-help" title="使用說明" aria-label="使用說明">?</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= AUDIO / MIDI BAR ================= -->
+  <div class="audio-bar-wrap">
+    <div class="audio-bar">
+      <span class="audio-label">收聽真實鋼琴：</span>
+      <button class="btn-mic" id="btn-mic">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+        <span id="btn-mic-text">點這裡開啟麥克風聽我彈鋼琴</span>
+      </button>
+      <button class="btn-midi" id="btn-midi">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"></path><path d="M9 8V2"></path><path d="M15 8V2"></path><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"></path></svg>
+        <span id="btn-midi-text">連接 USB MIDI</span>
+      </button>
+
+      <div class="audio-status-group">
+        <div class="meter-wrap" title="麥克風音量" aria-label="麥克風音量">
+          <div class="meter-fill" id="mic-meter"></div>
+        </div>
+        <div class="heard-pill" id="heard-pill">等待彈奏...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main-container">
+    <!-- ---------- VIEW 1: LEARNING MAP ---------- -->
+    <section class="view active" id="view-map">
+      <div class="hero-card">
+        <div class="hero-img-wrap">
+          <img id="hero-bunny-img" src="data:image/jpeg;base64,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" alt="可愛白兔彈彩虹鋼琴" />
+        </div>
+        <div>
+          <div class="hero-badge">✨ 專為 8 歲初學者設計・iPad 大字譜架最佳化</div>
+          <h2 class="hero-title">歡迎來到小星星鋼琴冒險！</h2>
+          <p class="hero-desc">
+            專為家裡有鋼琴／電子琴設計！預設<strong>不使用內建琴聲與觸控琴鍵</strong>，只要開啟麥克風聽琴聲，跟著五線譜與發光琴鍵指引，就能一步步學會《小蜜蜂》、《小星星》、《結婚進行曲》與《給愛麗絲》！
+          </p>
+          <div class="hero-btns">
+            <button class="btn-primary" id="btn-start-first">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              <span>開始第 1 關冒險</span>
+            </button>
+            <button class="btn-secondary" id="btn-open-settings">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+              <span>家長設定說明</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-card-label">已收集星星</div>
+          <div class="stat-card-value" style="color: #F59E0B;">
+            <span>⭐</span><span id="stat-stars">0</span><span class="denom">/30</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">完成關卡</div>
+          <div class="stat-card-value" style="color: #10B981;">
+            <span id="stat-levels">0</span><span class="denom">/10</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">小遊戲最高分</div>
+          <div class="stat-card-value" style="color: #2B8AE8;">
+            <span id="stat-highscore">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h3 class="section-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF6B4A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+          <span>冒險關卡（由淺入深）</span>
+        </h3>
+        <button class="link-danger" id="btn-reset-progress">清除進度</button>
+      </div>
+
+      <div class="levels-grid" id="levels-grid"></div>
+    </section>
+
+    <!-- ---------- VIEW 2: PRACTICE ROOM ---------- -->
+    <section class="view" id="view-practice">
+      <div class="practice-shell">
+        <div class="practice-topbar">
+          <div class="practice-title-group">
+            <button class="btn-chip" id="btn-back-map">← 地圖</button>
+            <div class="practice-heading">
+              <h2 id="practice-level-title">第 1 關・認識中央 Do</h2>
+              <p id="practice-level-desc">找到 2 個黑鍵左邊的白鍵</p>
+            </div>
+          </div>
+          <div class="practice-controls">
+            <button class="btn-chip" id="btn-prev-level" title="上一關">◀</button>
+            <button class="btn-chip" id="btn-next-level" title="下一關">▶</button>
+            <button class="btn-chip" id="btn-demo-play" title="示範旋律聲音">🔊 示範</button>
+            <button class="btn-chip" id="btn-metronome" title="節拍器開關">⏱ 節拍器</button>
+            <button class="btn-chip" id="btn-skip-note" title="跳過這個音">略過 →</button>
+            <button class="btn-chip" id="btn-restart-level">↺ 重來</button>
+          </div>
+        </div>
+
+        <div class="progress-strip">
+          <div class="progress-track"><div class="progress-fill" id="practice-progress-fill"></div></div>
+          <div class="progress-text" id="practice-progress-text">0 / 6</div>
+          <div class="progress-text" style="color: #F59E0B;" id="practice-streak-text">🔥 連對 0</div>
+          <div class="progress-text" style="color: #64748B;" id="practice-mistake-text">失誤 0</div>
+        </div>
+
+        <div class="staff-card">
+          <div class="staff-header">
+            <div class="target-callout" id="practice-target-callout">
+              <span>下一個音：<strong id="target-note-text">Do (C4)</strong></span>
+              <span class="finger-badge" id="target-finger-badge">1 拇指</span>
+              <span id="target-lyric-badge" style="color:#475569; font-weight:700;"></span>
+            </div>
+            <div class="feedback-banner" id="practice-feedback">請開啟麥克風彈出這個音！</div>
+          </div>
+          <div class="staff-svg-wrap" id="practice-staff-wrap"></div>
+        </div>
+
+        <div class="keyboard-card">
+          <div class="keyboard-legend">
+            <span id="keyboard-mode-hint">發光琴鍵指引（目前為純收音模式，請在真實鋼琴上彈奏）</span>
+            <div class="legend-dots">
+              <span class="legend-item"><i class="dot" style="background: var(--coral);"></i>目標音</span>
+              <span class="legend-item"><i class="dot" style="background: var(--mint);"></i>彈對了</span>
+              <span class="legend-item">★ 中央 Do</span>
+            </div>
+          </div>
+          <div class="piano-wrap" id="practice-piano"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- VIEW 3: MINI GAMES ---------- -->
+    <section class="view" id="view-game">
+      <div class="game-shell">
+        <div class="game-top">
+          <div class="game-mode-tabs">
+            <button class="btn-chip active" data-gamemode="sight" id="gm-sight">👀 看譜快問快答</button>
+            <button class="btn-chip" data-gamemode="ear" id="gm-ear">👂 聽音小偵探</button>
+          </div>
+          <div class="game-stats">
+            <div class="mini-stat">⏱ <span id="game-timer">60</span> 秒</div>
+            <div class="mini-stat">得分 <span id="game-score" style="color:#2B8AE8;">0</span></div>
+            <div class="mini-stat">🔥 連對 <span id="game-streak" style="color:#F59E0B;">0</span></div>
+            <div class="mini-stat">最高 <span id="game-best" style="color:#10B981;">0</span></div>
+            <button class="btn-primary" style="min-height:44px; padding:8px 20px; font-size:0.95rem;" id="btn-game-start">開始挑戰</button>
+          </div>
+        </div>
+
+        <div class="game-stage">
+          <h3 class="game-prompt" id="game-prompt">準備好了嗎？按下「開始挑戰」，60 秒內彈出越多音越高分！</h3>
+          <div class="game-staff-box" id="game-staff-wrap"></div>
+          <div style="display:flex; justify-content:center; gap:10px; margin-bottom:10px;">
+            <button class="btn-chip" id="btn-game-replay-tone" style="display:none;">🔊 再聽一次這個音</button>
+          </div>
+          <div class="feedback-banner" style="display:inline-flex;" id="game-feedback">小秘訣：可開啟麥克風彈真琴，或點右上角切換「輔助觸控」直接點琴鍵！</div>
+        </div>
+
+        <div class="keyboard-card">
+          <div class="piano-wrap" id="game-piano"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- VIEW 4: FREE PLAY ---------- -->
+    <section class="view" id="view-free">
+      <div class="free-readout">
+        <div class="big-note-display">
+          <div class="big-note-solfege" id="free-solfege">--</div>
+          <div class="big-note-meta" id="free-meta">等待彈奏真實鋼琴（或切換輔助觸控點琴鍵）</div>
+          <div class="tuner-bar">
+            <div class="tuner-needle" id="free-needle"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; max-width:280px; margin:0 auto; font-size:0.8rem; font-weight:700; color:#7D8796;">
+            <span>偏低</span><span>準確</span><span>偏高</span>
+          </div>
+        </div>
+        <div>
+          <div id="free-staff-wrap" style="margin-bottom:12px;"></div>
+          <div style="font-size:0.88rem; font-weight:800; color:var(--text-muted); margin-bottom:6px;">最近彈過的音：</div>
+          <div class="history-ribbon" id="free-history">
+            <span style="color:#94A3B8; font-size:0.9rem; font-weight:600;">彈出第一個音就會出現在這裡喔！</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="keyboard-card">
+        <div class="keyboard-legend">
+          <span>自由彈奏偵測盤（中央 C4 ～ 高音 E5）</span>
+          <button class="btn-chip" style="min-height:36px; padding:4px 12px; font-size:0.82rem;" id="btn-free-clear">清空紀錄</button>
+        </div>
+        <div class="piano-wrap" id="free-piano"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= PARENT SETTINGS MODAL ================= -->
+  <div class="modal-backdrop" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <button class="modal-close" data-close="modal-settings" aria-label="關閉">✕</button>
+      <h3 class="modal-title" id="settings-title">家長設定說明</h3>
+
+      <div class="info-box">
+        <strong>📱 iPad 滿版使用小秘訣：</strong>
+        <ul>
+          <li>在 iPad Safari 點擊右上角「<strong>分享</strong>」按鈕 →「<strong>加入主畫面</strong>」，以後就能像 App 一樣全螢幕開啟，不會被網址列或外框壓縮！</li>
+          <li>請將 iPad 橫放於鋼琴譜架上，並關閉旁邊電視或冷氣強風噪音，麥克風收音會更精準。</li>
+          <li>若覺得字還想再大一點，可開啟下方的「<strong>譜架放大模式</strong>」。</li>
+        </ul>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label">
+          <strong>譜架放大模式</strong>
+          <span>整體介面與音符再放大約 14%，適合放譜架遠看</span>
+        </div>
+        <button class="switch-btn" id="sw-stand" aria-label="譜架放大模式"></button>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label">
+          <strong>顯示唱名（Do Re Mi）</strong>
+          <span>在五線譜音符下方顯示中文/英文唱名提示</span>
+        </div>
+        <button class="switch-btn on" id="sw-solfege" aria-label="顯示唱名"></button>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label">
+          <strong>顯示簡譜數字（1 2 3）</strong>
+          <span>搭配學校音樂課熟悉的數字記譜</span>
+        </div>
+        <button class="switch-btn on" id="sw-jianpu" aria-label="顯示簡譜數字"></button>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label">
+          <strong>輔助觸控模式（可點琴鍵＋內建琴聲）</strong>
+          <span>沒有真實鋼琴在旁邊時可開啟測試；練習真琴建議維持關閉（純收音）</span>
+        </div>
+        <button class="switch-btn" id="sw-assist" aria-label="輔助觸控模式"></button>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label">
+          <strong>麥克風收音靈敏度</strong>
+          <span id="sens-desc">標準（適合安靜房間的鋼琴／電子琴）</span>
+        </div>
+        <input type="range" id="range-sensitivity" min="1" max="5" step="1" value="3" style="width:130px; accent-color:var(--coral);" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HELP MODAL ================= -->
+  <div class="modal-backdrop" id="modal-help" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card">
+      <button class="modal-close" data-close="modal-help" aria-label="關閉">✕</button>
+      <h3 class="modal-title" id="help-title">使用說明</h3>
+      <div class="info-box">
+        <strong>🎵 純收音模式 vs 輔助觸控模式：</strong>
+        <ul>
+          <li><strong>純收音模式（預設）</strong>：專為家裡有真實鋼琴／電子琴的小朋友設計。開啟綠色麥克風按鈕後，對著真琴彈出畫面提示的音，系統會自動判斷對錯！</li>
+          <li><strong>輔助觸控模式</strong>：點上方綠色標籤即可切換。切換後可以直接點畫面上的發光琴鍵並播放柔和鋼琴音色，方便外出或試玩。</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <strong>🎹 USB MIDI 說明：</strong>
+        <ul>
+          <li>桌機 Chrome / Edge 支援直接插入電鋼琴 USB MIDI 線進行零延遲偵測。</li>
+          <li>iPadOS 內建 Safari 目前不支援網頁 Web MIDI，建議直接使用<strong>麥克風收音</strong>，表現同樣非常靈敏！</li>
+        </ul>
+      </div>
+      <button class="btn-primary" style="width:100%;" data-close="modal-help">我知道了，開始彈琴！</button>
+    </div>
+  </div>
+
+  <!-- ================= LEVEL COMPLETE MODAL ================= -->
+  <div class="modal-backdrop" id="modal-complete" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align:center;">
+      <h3 class="modal-title" style="margin-right:0;" id="complete-title">太棒了！過關成功 🎉</h3>
+      <div class="celebrate-stars" id="complete-stars">⭐⭐⭐</div>
+      <p style="font-size:1.05rem; color:var(--text-muted); margin:0 0 18px;" id="complete-summary">正確率 100%，表現超厲害！</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+        <button class="btn-secondary" id="btn-complete-retry">再彈一次</button>
+        <button class="btn-secondary" id="btn-complete-map">回學習地圖</button>
+        <button class="btn-primary" id="btn-complete-next">挑戰下一關 →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ================= MUSICAL DEFINITIONS ================= */
+      const WHITE_KEYS = [
+        { note: "C4", midi: 60, solfege: "Do", jianpu: "1", color: "#FF6B6B", staffStep: 0, freq: 261.63, middleC: true },
+        { note: "D4", midi: 62, solfege: "Re", jianpu: "2", color: "#FFA94D", staffStep: 1, freq: 293.66 },
+        { note: "E4", midi: 64, solfege: "Mi", jianpu: "3", color: "#FFD43B", staffStep: 2, freq: 329.63 },
+        { note: "F4", midi: 65, solfege: "Fa", jianpu: "4", color: "#51CF66", staffStep: 3, freq: 349.23 },
+        { note: "G4", midi: 67, solfege: "So", jianpu: "5", color: "#339AF0", staffStep: 4, freq: 392.00 },
+        { note: "A4", midi: 69, solfege: "La", jianpu: "6", color: "#748FFC", staffStep: 5, freq: 440.00 },
+        { note: "B4", midi: 71, solfege: "Si", jianpu: "7", color: "#CC5DE8", staffStep: 6, freq: 493.88 },
+        { note: "C5", midi: 72, solfege: "Do'", jianpu: "1̇", color: "#FF6B6B", staffStep: 7, freq: 523.25 },
+        { note: "D5", midi: 74, solfege: "Re'", jianpu: "2̇", color: "#FFA94D", staffStep: 8, freq: 587.33 },
+        { note: "E5", midi: 76, solfege: "Mi'", jianpu: "3̇", color: "#FFD43B", staffStep: 9, freq: 659.25 },
+      ];
+
+      // Black key positions are percentage left based on 10 white keys (each 10%)
+      const BLACK_KEYS = [
+        { note: "C#4", midi: 61, solfege: "#Do", jianpu: "#1", staffStep: 0, accidental: "♯", freq: 277.18, pos: 10 },
+        { note: "D#4", midi: 63, solfege: "#Re", jianpu: "#2", staffStep: 1, accidental: "♯", freq: 311.13, pos: 20 },
+        { note: "F#4", midi: 66, solfege: "#Fa", jianpu: "#4", staffStep: 3, accidental: "♯", freq: 369.99, pos: 40 },
+        { note: "G#4", midi: 68, solfege: "#So", jianpu: "#5", staffStep: 4, accidental: "♯", freq: 415.30, pos: 50 },
+        { note: "Bb4", midi: 70, solfege: "bSi", jianpu: "b7", staffStep: 6, accidental: "♭", freq: 466.16, pos: 60 },
+        { note: "C#5", midi: 73, solfege: "#Do'", jianpu: "#1̇", staffStep: 7, accidental: "♯", freq: 554.37, pos: 80 },
+        { note: "D#5", midi: 75, solfege: "#Re'", jianpu: "#2̇", staffStep: 8, accidental: "♯", freq: 622.25, pos: 90 },
+      ];
+
+      const ALL_KEYS = [...WHITE_KEYS, ...BLACK_KEYS];
+      const NOTE_BY_NAME = Object.fromEntries(ALL_KEYS.map(k => [k.note, k]));
+      NOTE_BY_NAME["A#4"] = NOTE_BY_NAME["Bb4"];
+      const NOTE_BY_MIDI = Object.fromEntries(ALL_KEYS.map(k => [k.midi, k]));
+
+      const FINGER_NAMES = {
+        1: "1 拇指",
+        2: "2 食指",
+        3: "3 中指",
+        4: "4 無名指",
+        5: "5 小指",
+      };
+
+      const n = (note, beats = 1, finger = 1, lyric = "") => ({ note, beats, finger, lyric });
+
+      const LEVELS = [
+        {
+          id: 1,
+          category: "basic",
+          badge: "第 1 關・基礎",
+          title: "認識中央 Do",
+          desc: "找到 2 個黑鍵左邊的白鍵",
+          color: "linear-gradient(135deg, #FF9970, #FF7058)",
+          icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>`,
+          notes: [
+            n("C4", 2, 1, "找中央 Do"), n("C4", 2, 1, "再一次"),
+            n("C4", 1, 1, "輕輕彈"), n("C4", 1, 1, "穩穩彈"),
+            n("C4", 2, 1, "很好聽"), n("C4", 4, 1, "長音收尾")
+          ]
+        },
+        {
+          id: 2,
+          category: "basic",
+          badge: "第 2 關・基礎",
+          title: "右手五指大冒險",
+          desc: "Do Re Mi Fa So 來回走",
+          color: "linear-gradient(135deg, #FFB74D, #FF9800)",
+          icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v4"></path><path d="M14 10V4a2 2 0 0 0-4 0v6"></path><path d="M10 10.5V6a2 2 0 0 0-4 0v8"></path><path d="M18 8a2 2 0 0 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg>`,
+          notes: [
+            n("C4", 1, 1, "Do"), n("D4", 1, 2, "Re"), n("E4", 1, 3, "Mi"), n("F4", 1, 4, "Fa"), n("G4", 2, 5, "So"),
+            n("G4", 1, 5, "So"), n("F4", 1, 4, "Fa"), n("E4", 1, 3, "Mi"), n("D4", 1, 2, "Re"), n("C4", 2, 1, "Do")
+          ]
+        },
+        {
+          id: 3,
+          category: "basic",
+          badge: "第 3 關・基礎",
+          title: "看懂五線譜音階",
+          desc: "認識線與間的位置",
+          color: "linear-gradient(135deg, #2DD49A, #10B981)",
+          icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`,
+          notes: [
+            n("C4", 1, 1, "下加一線"), n("D4", 1, 2, "下加一間"), n("E4", 1, 3, "第一線"), n("F4", 1, 4, "第一間"),
+            n("G4", 1, 5, "第二線"), n("A4", 1, 3, "第二間"), n("B4", 1, 4, "第三線"), n("C5", 2, 5, "第三間")
+          ]
+        },
+        {
+          id: 4,
+          category: "basic",
+          badge: "第 4 關・基礎",
+          title: "節拍與音符長短",
+          desc: "1拍黑心・2拍空心・4拍長音",
+          color: "linear-gradient(135deg, #5AA9FA, #2B8AE8)",
+          icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`,
+          notes: [
+            n("C4", 1, 1, "1拍黑心"), n("D4", 1, 2, "1拍黑心"), n("E4", 2, 3, "2拍空心"),
+            n("F4", 1, 4, "1拍黑心"), n("G4", 1, 5, "1拍黑心"), n("E4", 2, 3, "2拍空心"), n("C4", 4, 1, "4拍長音")
+          ]
+        },
+        {
+          id: 5,
+          category: "song",
+          badge: "第 5 關・名曲",
+          title: "小蜜蜂",
+          desc: "嗡嗡嗡～大家一起勤做工",
+          color: "linear-gradient(135deg, #FFD24D, #F5A623)",
+          icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>`,
+          notes: [
+            n("G4",1,5,"嗡"), n("E4",1,3,"嗡"), n("E4",2,3,"嗡"),
+            n("F4",1,4,"大"), n("D4",1,2,"家"), n("D4",2,2,"一"),
+            n("C4",1,1,"起"), n("D4",1,2,"勤"), n("E4",1,3,"做"), n("F4",1,4,"工"),
+            n("G4",1,5,"來"), n("G4",1,5,"匆"), n("G4",2,5,"匆"),
+            n("G4",1,5,"去"), n("E4",1,3,"匆"), n("E4",2,3,"匆"),
+            n("F4",1,4,"做"), n("D4",1,2,"工"), n("D4",2,2,"趣"),
+            n("C4",1,1,"味"), n("E4",1,3,"濃"), n("G4",1,5,"嗡"), n("G4",1,5,"嗡"), n("C4",4,1,"嗡")
+          ]
+        },
+        {
+          id: 6,
+          category: "song",
+          badge: "第 6 關・名曲",
+          title: "瑪莉有隻小綿羊",
+          desc: "輕快可愛的 3-2-1 旋律",
+          color: "linear-gradient(135deg, #B58BFF, #8B5CF6)",
+          icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle></svg>`,
+          notes: [
+            n("E4",1,3,"瑪"), n("D4",1,2,"莉"), n("C4",1,1,"有"), n("D4",1,2,"隻"),
+            n("E4",1,3,"小"), n("E4",1,3,"綿"), n("E4",2,3,"羊"),
+            n("D4",1,2,"小"), n("D4",1,2,"綿"), n("D4",2,2,"羊"),
+            n("E4",1,3,"小"), n("G4",1,5,"綿"), n("G4",2,5,"羊"),
+            n("E4",1,3,"瑪"), n("D4",1,2,"莉"), n("C4",1,1,"有"), n("D4",1,2,"隻"),
+            n("E4",1,3,"小"), n("E4",1,3,"綿"), n("E4",1,3,"羊"), n("E4",1,3,"毛"),
+            n("D4",1,2,"白"), n("D4",1,2,"像"), n("E4",1,3,"雪"), n("D4",1,2,"一"), n("C4",4,1,"樣")
+          ]
+        },
+        {
+          id: 7,
+          category: "song",
+          badge: "第 7 關・名曲",
+          title: "小星星",
+          desc: "挑戰伸展小指彈 La (A4)",
+          color: "linear-gradient(135deg, #FF70B0, #EC4899)",
+          icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`,
+          notes: [
+            n("C4",1,1,"一"), n("C4",1,1,"閃"), n("G4",1,4,"一"), n("G4",1,4,"閃"), n("A4",1,5,"亮"), n("A4",1,5,"晶"), n("G4",2,4,"晶"),
+            n("F4",1,3,"滿"), n("F4",1,3,"天"), n("E4",1,2,"都"), n("E4",1,2,"是"), n("D4",1,1,"小"), n("D4",1,1,"星"), n("C4",2,1,"星"),
+            n("G4",1,4,"掛"), n("G4",1,4,"在"), n("F4",1,3,"天"), n("F4",1,3,"空"), n("E4",1,2,"放"), n("E4",1,2,"光"), n("D4",2,1,"明"),
+            n("C4",1,1,"一"), n("C4",1,1,"閃"), n("G4",1,4,"一"), n("G4",1,4,"閃"), n("A4",1,5,"亮"), n("A4",1,5,"晶"), n("G4",2,4,"晶"),
+            n("F4",1,3,"滿"), n("F4",1,3,"天"), n("E4",1,2,"都"), n("E4",1,2,"是"), n("D4",1,1,"小"), n("D4",1,1,"星"), n("C4",2,1,"星")
+          ]
+        },
+        {
+          id: 8,
+          category: "song",
+          badge: "第 8 關・名曲",
+          title: "歡樂頌",
+          desc: "貝多芬的經典畢業大魔王！",
+          color: "linear-gradient(135deg, #475569, #1E293B)",
+          icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>`,
+          notes: [
+            n("E4",1,3,"青"), n("E4",1,3,"天"), n("F4",1,4,"高"), n("G4",1,5,"高"),
+            n("G4",1,5,"白"), n("F4",1,4,"雲"), n("E4",1,3,"飄"), n("D4",1,2,"飄"),
+            n("C4",1,1,"大"), n("C4",1,1,"地"), n("D4",1,2,"萬"), n("E4",1,3,"物"),
+            n("E4",2,3,"歡"), n("D4",1,2,"樂"), n("D4",2,2,"笑"),
+            n("E4",1,3,"春"), n("E4",1,3,"風"), n("F4",1,4,"吹"), n("G4",1,5,"來"),
+            n("G4",1,5,"花"), n("F4",1,4,"兒"), n("E4",1,3,"開"), n("D4",1,2,"了"),
+            n("C4",1,1,"歌"), n("C4",1,1,"聲"), n("D4",1,2,"滿"), n("E4",1,3,"山"),
+            n("D4",2,2,"谷"), n("C4",1,1,"繞"), n("C4",2,1,"呀")
+          ]
+        },
+        {
+          id: 9,
+          category: "song",
+          badge: "第 9 關・名曲",
+          title: "結婚進行曲",
+          desc: "登～登登登！經典婚禮主旋律",
+          color: "linear-gradient(135deg, #F472B6, #DB2777)",
+          icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`,
+          notes: [
+            n("C4",2,1,"登～"), n("F4",1,2,"登"), n("F4",1,2,"登"), n("F4",4,2,"登"),
+            n("C4",2,1,"登～"), n("G4",1,4,"登"), n("E4",1,2,"登"), n("F4",4,3,"登"),
+            n("C4",2,1,"登"), n("F4",1,2,"來"), n("A4",1,4,"了"), n("C5",2,5,"喔"),
+            n("Bb4",1,4,"黑鍵"), n("A4",1,3,"輕"), n("G4",1,2,"輕"), n("F4",1,1,"走"), n("E4",1,2,"進"), n("F4",1,3,"禮"), n("G4",2,4,"堂"),
+            n("C4",2,1,"登～"), n("F4",1,2,"登"), n("F4",1,2,"登"), n("F4",4,2,"登"),
+            n("C4",2,1,"登～"), n("G4",1,4,"登"), n("E4",1,2,"登"), n("F4",4,3,"登"),
+            n("C4",2,1,"快"), n("F4",1,2,"樂"), n("A4",1,4,"幸"), n("C5",2,5,"福"), n("A4",1,3,"永"), n("F4",4,1,"遠")
+          ]
+        },
+        {
+          id: 10,
+          category: "song",
+          badge: "第 10 關・名曲",
+          title: "給愛麗絲（垃圾車音樂）",
+          desc: "台灣街頭最熟悉的經典旋律！",
+          color: "linear-gradient(135deg, #38BDF8, #0284C7)",
+          icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>`,
+          notes: [
+            n("E5",1,5,"Mi"), n("D#5",1,4,"#Re"), n("E5",1,5,"Mi"), n("D#5",1,4,"#Re"), n("E5",1,5,"Mi"),
+            n("B4",1,2,"Si"), n("D5",1,4,"Re"), n("C5",1,3,"Do"), n("A4",2,1,"La"),
+            n("C4",1,1,"Do"), n("E4",1,2,"Mi"), n("A4",1,4,"La"), n("B4",2,5,"Si"),
+            n("E4",1,2,"Mi"), n("G#4",1,3,"#So"), n("B4",1,4,"Si"), n("C5",2,5,"Do"),
+            n("E5",1,5,"Mi"), n("D#5",1,4,"#Re"), n("E5",1,5,"Mi"), n("D#5",1,4,"#Re"), n("E5",1,5,"Mi"),
+            n("B4",1,2,"Si"), n("D5",1,4,"Re"), n("C5",1,3,"Do"), n("A4",2,1,"La"),
+            n("C4",1,1,"Do"), n("E4",1,2,"Mi"), n("A4",1,4,"La"), n("B4",2,5,"Si"),
+            n("E4",1,2,"Mi"), n("C5",1,4,"Do"), n("B4",1,3,"Si"), n("A4",4,1,"La")
+          ]
+        }
+      ];
+
+      /* ================= STATE & STORAGE ================= */
+      const STORAGE_KEY = "little_star_piano_ipad_v1";
+      const defaultState = {
+        stars: {}, // { levelId: 1..3 }
+        highScore: 0,
+        settings: {
+          standMode: false,
+          showSolfege: true,
+          showJianpu: true,
+          assistMode: false, // false = 純收音模式 (default)
+          sensitivity: 3
+        }
+      };
+
+      let appState = loadState();
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(defaultState);
+          const parsed = JSON.parse(raw);
+          return {
+            stars: parsed.stars || {},
+            highScore: Number(parsed.highScore) || 0,
+            settings: { ...defaultState.settings, ...(parsed.settings || {}) }
+          };
+        } catch {
+          return structuredClone(defaultState);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch {}
+      }
+
+      let currentView = "map";
+      let currentLevelId = 1;
+      let noteIndex = 0;
+      let streak = 0;
+      let mistakes = 0;
+      let levelLocked = false;
+      let lastInputTime = 0;
+      let demoTimer = null;
+      let metroTimer = null;
+
+      // Mini game state
+      let gameMode = "sight";
+      let gameRunning = false;
+      let gameTimeLeft = 60;
+      let gameScore = 0;
+      let gameStreak = 0;
+      let gameTarget = null;
+      let gameTimerId = null;
+
+      // Free play history
+      let freeHistory = [];
+
+      // Audio state
+      let audioCtx = null;
+      let micStream = null;
+      let analyser = null;
+      let micBuffer = null;
+      let micRaf = null;
+      let isListening = false;
+      let lastStableMidi = null;
+      let stableFrames = 0;
+      let lastTriggeredMidi = null;
+      let lastTriggerMs = 0;
+      let rmsPrev = 0;
+      let midiAccess = null;
+
+      /* ================= HELPERS ================= */
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => document.querySelectorAll(sel);
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $("#toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function ensureAudioCtx() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playPianoTone(freq, duration = 0.55, volume = 0.24) {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.0001, now);
+        master.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+        master.gain.exponentialRampToValueAtTime(volume * 0.45, now + 0.14);
+        master.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        const osc1 = ctx.createOscillator();
+        osc1.type = "triangle";
+        osc1.frequency.setValueAtTime(freq, now);
+
+        const osc2 = ctx.createOscillator();
+        osc2.type = "sine";
+        osc2.frequency.setValueAtTime(freq * 2, now);
+        const g2 = ctx.createGain();
+        g2.gain.value = 0.25;
+
+        osc1.connect(master);
+        osc2.connect(g2);
+        g2.connect(master);
+        master.connect(ctx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + duration + 0.04);
+        osc2.stop(now + duration + 0.04);
+      }
+
+      function playClickSound(high = false) {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.frequency.setValueAtTime(high ? 980 : 660, now);
+        g.gain.setValueAtTime(0.14, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.07);
+      }
+
+      function playCelebration() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+          setTimeout(() => playPianoTone(f, 0.5, 0.18), idx * 120);
+        });
+        const colors = ["#FF7857", "#F5A623", "#10B981", "#2B8AE8", "#EC4899", "#8B5CF6"];
+        for (let i = 0; i < 42; i++) {
+          const piece = document.createElement("div");
+          piece.className = "confetti-piece";
+          piece.style.left = Math.random() * 100 + "vw";
+          piece.style.background = colors[i % colors.length];
+          piece.style.animationDuration = (1.3 + Math.random() * 1.1) + "s";
+          piece.style.animationDelay = (Math.random() * 0.25) + "s";
+          document.body.appendChild(piece);
+          setTimeout(() => piece.remove(), 2600);
+        }
+      }
+
+      /* ================= TREBLE CLEF SVG RENDERER ================= */
+      // Staff lines at y = 132 (E4), 114 (G4), 96 (B4), 78 (D5), 60 (F5). Step spacing = 9px.
+      function stepToY(step) {
+        return 150 - step * 9;
+      }
+
+      function buildStaffSVG(notesList, activeIdx = 0, singleMode = false) {
+        const lineYs = [60, 78, 96, 114, 132];
+        const width = singleMode ? 320 : 840;
+        const height = singleMode ? 195 : 212;
+        const leftPad = singleMode ? 105 : 108;
+
+        let windowNotes = notesList;
+        let startOffset = 0;
+        if (!singleMode && notesList.length > 0) {
+          const perPage = 8;
+          startOffset = Math.floor(activeIdx / perPage) * perPage;
+          windowNotes = notesList.slice(startOffset, startOffset + perPage);
+        }
+
+        const spacing = singleMode ? 0 : Math.min(88, (width - leftPad - 40) / Math.max(1, windowNotes.length));
+
+        let svg = `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五線譜">`;
+        // Subtle warm background tint for active column
+        if (!singleMode && windowNotes.length > 0) {
+          const localActive = activeIdx - startOffset;
+          if (localActive >= 0 && localActive < windowNotes.length) {
+            const cx = leftPad + localActive * spacing + spacing * 0.5;
+            svg += `<rect x="${cx - 32}" y="22" width="64" height="174" rx="18" fill="#FFF2E8" stroke="#FBCBB5" stroke-width="2" />`;
+          }
+        }
+
+        // 5 staff lines
+        for (const y of lineYs) {
+          svg += `<line x1="20" y1="${y}" x2="${width - 20}" y2="${y}" stroke="#8B8175" stroke-width="2.1" stroke-linecap="round" />`;
+        }
+
+        // Treble Clef unicode glyph (with nice serif fallback)
+        svg += `<text x="30" y="130" font-size="110" fill="#2A2620" font-family="Georgia, 'Times New Roman', serif" opacity="0.9">𝄞</text>`;
+
+        // Render notes
+        windowNotes.forEach((item, i) => {
+          const globalIdx = startOffset + i;
+          const meta = NOTE_BY_NAME[item.note];
+          if (!meta) return;
+
+          const x = singleMode ? width / 2 + 26 : leftPad + i * spacing + spacing * 0.5;
+          const y = stepToY(meta.staffStep);
+          const isCurrent = singleMode || globalIdx === activeIdx;
+          const isDone = !singleMode && globalIdx < activeIdx;
+
+          const fillCol = isDone ? "#10B981" : (isCurrent ? "#FF623D" : "#1F2937");
+          const strokeCol = fillCol;
+          const isHollow = item.beats >= 2;
+          const hasStem = item.beats < 4;
+
+          // Ledger line for Middle C (C4 / C#4)
+          if (meta.staffStep <= 0) {
+            svg += `<line x1="${x - 20}" y1="150" x2="${x + 20}" y2="150" stroke="${strokeCol}" stroke-width="2.4" stroke-linecap="round" />`;
+          }
+
+          // Accidental sharp/flat
+          if (meta.accidental) {
+            svg += `<text x="${x - 25}" y="${y + 7}" font-size="22" font-weight="800" fill="${fillCol}" text-anchor="middle">${meta.accidental}</text>`;
+          }
+
+          // Glow ring on current note
+          if (isCurrent) {
+            svg += `<ellipse cx="${x}" cy="${y}" rx="18" ry="13" fill="rgba(255, 107, 74, 0.18)" />`;
+          }
+
+          // Notehead
+          svg += `<ellipse cx="${x}" cy="${y}" rx="${isHollow ? 12 : 11.5}" ry="${isHollow ? 9 : 8.5}" transform="rotate(-14 ${x} ${y})" fill="${isHollow ? '#FFFFFF' : fillCol}" stroke="${strokeCol}" stroke-width="${isHollow ? 3.4 : 2.2}" />`;
+
+          // Stem
+          if (hasStem) {
+            const stemUp = meta.staffStep < 4;
+            const sx = stemUp ? x + 10.5 : x - 10.5;
+            const sy2 = stemUp ? y - 44 : y + 44;
+            svg += `<line x1="${sx}" y1="${y}" x2="${sx}" y2="${sy2}" stroke="${strokeCol}" stroke-width="2.8" stroke-linecap="round" />`;
+          }
+
+          // Beat dot hint for whole/half notes
+          if (item.beats === 4) {
+            svg += `<text x="${x}" y="42" font-size="12" font-weight="800" fill="${fillCol}" text-anchor="middle">4拍</text>`;
+          } else if (item.beats === 2) {
+            svg += `<text x="${x}" y="42" font-size="12" font-weight="800" fill="${fillCol}" text-anchor="middle">2拍</text>`;
+          }
+
+          // Checkmark on done notes
+          if (isDone) {
+            svg += `<text x="${x}" y="42" font-size="14" font-weight="900" fill="#10B981" text-anchor="middle">✓</text>`;
+          }
+
+          // Labels below staff
+          if (!singleMode) {
+            if (appState.settings.showSolfege) {
+              svg += `<text x="${x}" y="172" font-size="${isCurrent ? 16 : 13.5}" font-weight="800" fill="${isCurrent ? '#C2410C' : (isDone ? '#059669' : '#334155')}" text-anchor="middle">${meta.solfege}</text>`;
+            }
+            if (appState.settings.showJianpu) {
+              svg += `<text x="${x}" y="191" font-size="13" font-weight="700" fill="${isCurrent ? '#EB5E3C' : '#64748B'}" text-anchor="middle">${meta.jianpu}</text>`;
+            } else if (item.lyric) {
+              svg += `<text x="${x}" y="191" font-size="12.5" font-weight="700" fill="#64748B" text-anchor="middle">${item.lyric}</text>`;
+            }
+          }
+        });
+
+        svg += `</svg>`;
+        return svg;
+      }
+
+      /* ================= PIANO KEYBOARD RENDERER ================= */
+      function renderPiano(containerId, scope) {
+        const container = $(containerId);
+        let whiteHtml = `<div class="white-keys">`;
+        WHITE_KEYS.forEach(k => {
+          whiteHtml += `
+            <button type="button" class="piano-key white ${k.middleC ? 'middle-c' : ''}" data-note="${k.note}" data-scope="${scope}" aria-label="${k.solfege} ${k.note}">
+              <span class="key-color-bar" style="background:${k.color};"></span>
+              <span class="key-solfege">${k.solfege}</span>
+              <span class="key-note">${k.note}</span>
+            </button>`;
+        });
+        whiteHtml += `</div><div class="black-keys-layer">`;
+        BLACK_KEYS.forEach(k => {
+          whiteHtml += `
+            <button type="button" class="piano-key black" style="left:${k.pos}%;" data-note="${k.note}" data-scope="${scope}" aria-label="${k.solfege} ${k.note}">
+              <span>${k.accidental}</span>
+            </button>`;
+        });
+        whiteHtml += `</div>`;
+        container.innerHTML = whiteHtml;
+
+        container.querySelectorAll(".piano-key").forEach(btn => {
+          btn.addEventListener("pointerdown", (e) => {
+            e.preventDefault();
+            const note = btn.dataset.note;
+            const meta = NOTE_BY_NAME[note];
+            if (!meta) return;
+            if (!appState.settings.assistMode) {
+              showToast("目前為純收音模式：請開啟麥克風彈真琴，或點上方切換「輔助觸控」");
+              return;
+            }
+            playPianoTone(meta.freq, 0.55, 0.24);
+            handleIncomingNote(meta.midi, meta.freq, 0);
+          });
+        });
+      }
+
+      function clearPianoHighlights(containerId) {
+        const container = $(containerId);
+        if (!container) return;
+        container.querySelectorAll(".piano-key").forEach(el => {
+          el.classList.remove("target", "heard-correct", "heard-wrong", "heard-free");
+          const bubble = el.querySelector(".finger-bubble");
+          if (bubble) bubble.remove();
+        });
+      }
+
+      function setTargetKey(containerId, noteName, finger = null) {
+        clearPianoHighlights(containerId);
+        if (!noteName) return;
+        const normalized = noteName === "A#4" ? "Bb4" : noteName;
+        const el = $(`${containerId} .piano-key[data-note="${normalized}"]`);
+        if (!el) return;
+        el.classList.add("target");
+        if (finger) {
+          const b = document.createElement("span");
+          b.className = "finger-bubble";
+          b.textContent = String(finger);
+          el.appendChild(b);
+        }
+      }
+
+      function flashKey(containerId, noteName, cls, ms = 360) {
+        const normalized = noteName === "A#4" ? "Bb4" : noteName;
+        const el = $(`${containerId} .piano-key[data-note="${normalized}"]`);
+        if (!el) return;
+        el.classList.add(cls);
+        setTimeout(() => el.classList.remove(cls), ms);
+      }
+
+      /* ================= LEARNING MAP RENDERING ================= */
+      function renderMap() {
+        let totalStars = 0;
+        let completedLevels = 0;
+        LEVELS.forEach(lv => {
+          const s = appState.stars[lv.id] || 0;
+          totalStars += s;
+          if (s > 0) completedLevels++;
+        });
+
+        $("#header-stars").textContent = totalStars;
+        $("#stat-stars").textContent = totalStars;
+        $("#stat-levels").textContent = completedLevels;
+        $("#stat-highscore").textContent = appState.highScore;
+
+        const grid = $("#levels-grid");
+        grid.innerHTML = LEVELS.map(lv => {
+          const s = appState.stars[lv.id] || 0;
+          const starsHtml = [1, 2, 3].map(i => `
+            <svg class="${i <= s ? 'filled' : ''}" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>`).join("");
+
+          return `
+            <button type="button" class="level-card ${s > 0 ? 'completed' : ''}" data-level="${lv.id}">
+              <div class="level-card-top">
+                <span class="level-badge ${lv.category}">${lv.badge}</span>
+                <span class="level-stars" aria-label="獲得 ${s} 顆星">${starsHtml}</span>
+              </div>
+              <div class="level-body">
+                <div class="level-icon" style="background:${lv.color};">${lv.icon}</div>
+                <div class="level-info">
+                  <h4 class="level-title">${lv.title}</h4>
+                  <p class="level-desc">${lv.desc}</p>
+                </div>
+              </div>
+              <div class="level-footer">
+                <span>${lv.notes.length} 個音符</span>
+                <span class="level-cta">${s > 0 ? '再練習' : '開始挑戰'} ›</span>
+              </div>
+            </button>`;
+        }).join("");
+
+        grid.querySelectorAll(".level-card").forEach(card => {
+          card.addEventListener("click", () => {
+            openLevel(Number(card.dataset.level));
+          });
+        });
+      }
+
+      /* ================= PRACTICE ROOM LOGIC ================= */
+      function openLevel(id) {
+        stopDemo();
+        currentLevelId = id;
+        noteIndex = 0;
+        streak = 0;
+        mistakes = 0;
+        levelLocked = false;
+        switchView("practice");
+        renderPractice();
+      }
+
+      function getCurrentLevel() {
+        return LEVELS.find(l => l.id === currentLevelId) || LEVELS[0];
+      }
+
+      function renderPractice() {
+        const lv = getCurrentLevel();
+        const total = lv.notes.length;
+        $("#practice-level-title").textContent = `${lv.badge.split("・")[0]}・${lv.title}`;
+        $("#practice-level-desc").textContent = lv.desc;
+        $("#practice-progress-fill").style.width = `${Math.round((noteIndex / total) * 100)}%`;
+        $("#practice-progress-text").textContent = `${noteIndex} / ${total}`;
+        $("#practice-streak-text").textContent = `🔥 連對 ${streak}`;
+        $("#practice-mistake-text").textContent = `失誤 ${mistakes}`;
+        $("#btn-prev-level").disabled = lv.id <= 1;
+        $("#btn-next-level").disabled = lv.id >= LEVELS.length;
+
+        const targetItem = lv.notes[Math.min(noteIndex, total - 1)];
+        const meta = NOTE_BY_NAME[targetItem.note];
+        $("#target-note-text").textContent = `${meta.solfege} (${meta.note})`;
+        $("#target-finger-badge").textContent = FINGER_NAMES[targetItem.finger] || `${targetItem.finger}`;
+        $("#target-lyric-badge").textContent = targetItem.lyric ? `「${targetItem.lyric}」` : "";
+
+        $("#practice-staff-wrap").innerHTML = buildStaffSVG(lv.notes, Math.min(noteIndex, total - 1), false);
+        setTargetKey("#practice-piano", targetItem.note, targetItem.finger);
+      }
+
+      function setFeedback(elId, text, type = "") {
+        const el = $(elId);
+        el.textContent = text;
+        el.className = "feedback-banner" + (type ? ` ${type}` : "");
+      }
+
+      function handlePracticeNote(midi) {
+        if (levelLocked) return;
+        const lv = getCurrentLevel();
+        const targetItem = lv.notes[noteIndex];
+        if (!targetItem) return;
+        const targetMeta = NOTE_BY_NAME[targetItem.note];
+        const playedMeta = NOTE_BY_MIDI[midi];
+
+        if (midi === targetMeta.midi) {
+          streak++;
+          flashKey("#practice-piano", targetMeta.note, "heard-correct", 340);
+          setFeedback("#practice-feedback", `太棒了！彈對 ${targetMeta.solfege} ✨`, "correct");
+          noteIndex++;
+
+          if (noteIndex >= lv.notes.length) {
+            levelLocked = true;
+            renderPractice();
+            finishLevel(lv);
+          } else {
+            renderPractice();
+          }
+        } else if (playedMeta) {
+          mistakes++;
+          streak = 0;
+          flashKey("#practice-piano", playedMeta.note, "heard-wrong", 340);
+          setFeedback("#practice-feedback", `剛才聽到 ${playedMeta.solfege}，再找找 ${targetMeta.solfege} 喔！`, "wrong");
+          $("#practice-streak-text").textContent = `🔥 連對 0`;
+          $("#practice-mistake-text").textContent = `失誤 ${mistakes}`;
+        }
+      }
+
+      function finishLevel(lv) {
+        const acc = lv.notes.length / (lv.notes.length + mistakes);
+        const earned = acc >= 0.9 ? 3 : (acc >= 0.72 ? 2 : 1);
+        const prev = appState.stars[lv.id] || 0;
+        if (earned > prev) appState.stars[lv.id] = earned;
+        saveState();
+        renderMap();
+        playCelebration();
+
+        $("#complete-title").textContent = `${lv.title} 完成！`;
+        $("#complete-stars").textContent = "⭐".repeat(earned) + "☆".repeat(3 - earned);
+        $("#complete-summary").textContent = `正確率 ${Math.round(acc * 100)}%（失誤 ${mistakes} 次），獲得 ${earned} 顆星星！`;
+        $("#btn-complete-next").style.display = lv.id < LEVELS.length ? "inline-flex" : "none";
+        openModal("modal-complete");
+      }
+
+      function stopDemo() {
+        clearTimeout(demoTimer);
+        demoTimer = null;
+        $("#btn-demo-play").classList.remove("active");
+        $("#btn-demo-play").textContent = "🔊 示範";
+      }
+
+      function toggleDemo() {
+        if (demoTimer) {
+          stopDemo();
+          return;
+        }
+        const lv = getCurrentLevel();
+        let i = noteIndex;
+        $("#btn-demo-play").classList.add("active");
+        $("#btn-demo-play").textContent = "■ 停止";
+        const step = () => {
+          if (i >= lv.notes.length || currentView !== "practice") {
+            stopDemo();
+            return;
+          }
+          const item = lv.notes[i];
+          const meta = NOTE_BY_NAME[item.note];
+          if (meta) {
+            playPianoTone(meta.freq, Math.max(0.32, item.beats * 0.42), 0.22);
+            flashKey("#practice-piano", meta.note, "heard-free", Math.max(260, item.beats * 320));
+          }
+          i++;
+          demoTimer = setTimeout(step, Math.max(360, item.beats * 440));
+        };
+        step();
+      }
+
+      function toggleMetronome() {
+        const btn = $("#btn-metronome");
+        if (metroTimer) {
+          clearInterval(metroTimer);
+          metroTimer = null;
+          btn.classList.remove("active");
+          return;
+        }
+        let beat = 0;
+        btn.classList.add("active");
+        playClickSound(true);
+        metroTimer = setInterval(() => {
+          beat = (beat + 1) % 4;
+          playClickSound(beat === 0);
+        }, 625); // 96 BPM friendly for kids
+      }
+
+      /* ================= MINI GAMES LOGIC ================= */
+      const GAME_POOL = WHITE_KEYS.slice(0, 8); // C4..C5
+
+      function startGame() {
+        clearInterval(gameTimerId);
+        gameRunning = true;
+        gameTimeLeft = 60;
+        gameScore = 0;
+        gameStreak = 0;
+        $("#game-timer").textContent = gameTimeLeft;
+        $("#game-score").textContent = 0;
+        $("#game-streak").textContent = 0;
+        $("#btn-game-start").textContent = "重新開始";
+        pickNextGameNote();
+
+        gameTimerId = setInterval(() => {
+          gameTimeLeft--;
+          $("#game-timer").textContent = gameTimeLeft;
+          if (gameTimeLeft <= 0) {
+            clearInterval(gameTimerId);
+            gameRunning = false;
+            if (gameScore > appState.highScore) {
+              appState.highScore = gameScore;
+              saveState();
+              renderMap();
+              $("#game-best").textContent = appState.highScore;
+              playCelebration();
+              showToast(`新紀錄！${gameScore} 分 🎉`);
+            } else {
+              showToast(`時間到！這次得了 ${gameScore} 分！`);
+            }
+            $("#game-prompt").textContent = `挑戰結束！得分 ${gameScore} 分，再來挑戰破紀錄吧！`;
+            $("#btn-game-start").textContent = "再玩一局";
+          }
+        }, 1000);
+      }
+
+      function pickNextGameNote() {
+        const choices = GAME_POOL.filter(k => !gameTarget || k.note !== gameTarget.note);
+        gameTarget = choices[Math.floor(Math.random() * choices.length)];
+        clearPianoHighlights("#game-piano");
+
+        if (gameMode === "sight") {
+          $("#btn-game-replay-tone").style.display = "none";
+          $("#game-prompt").textContent = "看五線譜，彈出這個音！";
+          $("#game-staff-wrap").innerHTML = buildStaffSVG([{ note: gameTarget.note, beats: 1 }], 0, true);
+        } else {
+          $("#btn-game-replay-tone").style.display = "inline-flex";
+          $("#game-prompt").textContent = "仔細聽聲音，猜猜是哪一個鍵？";
+          $("#game-staff-wrap").innerHTML = `<div style="font-size:3rem; padding:32px 0;">🎧 👂</div>`;
+          playPianoTone(gameTarget.freq, 0.75, 0.25);
+        }
+      }
+
+      function handleGameNote(midi) {
+        if (!gameRunning || !gameTarget) return;
+        const played = NOTE_BY_MIDI[midi];
+        if (midi === gameTarget.midi) {
+          gameStreak++;
+          const bonus = Math.min(20, gameStreak * 2);
+          gameScore += 10 + bonus;
+          $("#game-score").textContent = gameScore;
+          $("#game-streak").textContent = gameStreak;
+          flashKey("#game-piano", gameTarget.note, "heard-correct", 320);
+          setFeedback("#game-feedback", `答對了！${gameTarget.solfege} +${10 + bonus} 分`, "correct");
+          setTimeout(() => { if (gameRunning) pickNextGameNote(); }, 280);
+        } else if (played) {
+          gameStreak = 0;
+          $("#game-streak").textContent = 0;
+          flashKey("#game-piano", played.note, "heard-wrong", 320);
+          setFeedback("#game-feedback", `剛剛是 ${played.solfege}，再試一次！`, "wrong");
+        }
+      }
+
+      /* ================= FREE PLAY LOGIC ================= */
+      function handleFreeNote(midi, freq, cents = 0) {
+        const meta = NOTE_BY_MIDI[midi];
+        if (!meta) return;
+        $("#free-solfege").textContent = meta.solfege;
+        $("#free-meta").textContent = `${meta.note} ・ 簡譜 ${meta.jianpu} ・ ${freq.toFixed(1)} Hz`;
+        const clamped = Math.max(-50, Math.min(50, cents));
+        $("#free-needle").style.left = `${50 + clamped * 0.9}%`;
+        $("#free-staff-wrap").innerHTML = buildStaffSVG([{ note: meta.note, beats: 1 }], 0, true);
+        flashKey("#free-piano", meta.note, "heard-free", 420);
+
+        freeHistory.unshift(`${meta.solfege} (${meta.jianpu})`);
+        if (freeHistory.length > 14) freeHistory.pop();
+        $("#free-history").innerHTML = freeHistory.map(x => `<span class="history-chip">${x}</span>`).join("");
+      }
+
+      /* ================= UNIFIED NOTE INPUT ================= */
+      function handleIncomingNote(midi, freq, cents = 0) {
+        const meta = NOTE_BY_MIDI[midi];
+        if (meta) {
+          const pill = $("#heard-pill");
+          pill.textContent = `聽到：${meta.solfege} (${meta.note})`;
+          pill.classList.add("active");
+          clearTimeout(pill._t);
+          pill._t = setTimeout(() => {
+            pill.classList.remove("active");
+            if (!isListening) pill.textContent = "等待彈奏...";
+          }, 900);
+        }
+
+        const now = performance.now();
+        if (now - lastInputTime < 90) return;
+        lastInputTime = now;
+
+        if (currentView === "practice") handlePracticeNote(midi);
+        else if (currentView === "game") handleGameNote(midi);
+        else if (currentView === "free") handleFreeNote(midi, freq, cents);
+      }
+
+      /* ================= MICROPHONE PITCH DETECTION (Autocorrelation) ================= */
+      function autoCorrelate(buf, sampleRate, rmsThreshold) {
+        let size = buf.length;
+        let rms = 0;
+        for (let i = 0; i < size; i++) rms += buf[i] * buf[i];
+        rms = Math.sqrt(rms / size);
+        const meterPct = Math.min(100, Math.round(rms * 550));
+        $("#mic-meter").style.width = `${meterPct}%`;
+
+        if (rms < rmsThreshold) return { freq: -1, rms };
+
+        // Trim leading/trailing low energy
+        let r1 = 0, r2 = size - 1;
+        const thres = rms * 0.25;
+        for (let i = 0; i < size / 2; i++) {
+          if (Math.abs(buf[i]) > thres) { r1 = i; break; }
+        }
+        for (let i = 1; i < size / 2; i++) {
+          if (Math.abs(buf[size - i]) > thres) { r2 = size - i; break; }
+        }
+        buf = buf.slice(r1, r2);
+        size = buf.length;
+        if (size < 64) return { freq: -1, rms };
+
+        const c = new Float32Array(size);
+        for (let i = 0; i < size; i++) {
+          let sum = 0;
+          for (let j = 0; j < size - i; j++) sum += buf[j] * buf[j + i];
+          c[i] = sum;
+        }
+
+        let d = 0;
+        while (d < size - 1 && c[d] > c[d + 1]) d++;
+        let maxVal = -1, maxPos = -1;
+        for (let i = d; i < size; i++) {
+          if (c[i] > maxVal) { maxVal = c[i]; maxPos = i; }
+        }
+        if (maxPos <= 0 || c[0] === 0) return { freq: -1, rms };
+        const clarity = maxVal / c[0];
+        if (clarity < 0.72) return { freq: -1, rms };
+
+        // Parabolic interpolation
+        let T0 = maxPos;
+        if (T0 > 0 && T0 < size - 1) {
+          const x1 = c[T0 - 1], x2 = c[T0], x3 = c[T0 + 1];
+          const a = (x1 + x3 - 2 * x2) / 2;
+          const b = (x3 - x1) / 2;
+          if (a) T0 = T0 - b / (2 * a);
+        }
+        const freq = sampleRate / T0;
+        if (freq < 180 || freq > 1100) return { freq: -1, rms };
+        return { freq, rms };
+      }
+
+      function freqToMidiAndCents(freq) {
+        const midiFloat = 69 + 12 * Math.log2(freq / 440);
+        const midi = Math.round(midiFloat);
+        const cents = (midiFloat - midi) * 100;
+        return { midi, cents };
+      }
+
+      async function toggleMic() {
+        if (isListening) {
+          stopMic();
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast("此瀏覽器不支援麥克風收音，可改用「輔助觸控模式」試玩！");
+          return;
+        }
+        try {
+          ensureAudioCtx();
+          micStream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: false,
+              noiseSuppression: false,
+              autoGainControl: false
+            }
+          });
+          const src = audioCtx.createMediaStreamSource(micStream);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 2048;
+          micBuffer = new Float32Array(analyser.fftSize);
+          src.connect(analyser);
+
+          isListening = true;
+          $("#btn-mic").classList.add("listening");
+          $("#btn-mic-text").textContent = "停止收音（正在聽鋼琴...）";
+          $("#heard-pill").textContent = "收音中...";
+          showToast("麥克風已開啟！請彈出你的鋼琴吧 🎹");
+
+          const sensMap = { 1: 0.042, 2: 0.028, 3: 0.018, 4: 0.011, 5: 0.007 };
+
+          const loop = () => {
+            if (!isListening) return;
+            analyser.getFloatTimeDomainData(micBuffer);
+            const thres = sensMap[appState.settings.sensitivity] || 0.018;
+            const { freq, rms } = autoCorrelate(micBuffer, audioCtx.sampleRate, thres);
+
+            if (freq > 0) {
+              const { midi, cents } = freqToMidiAndCents(freq);
+              if (midi === lastStableMidi) {
+                stableFrames++;
+              } else {
+                lastStableMidi = midi;
+                stableFrames = 1;
+              }
+              const now = performance.now();
+              const isNewAttack = (midi !== lastTriggeredMidi) || (now - lastTriggerMs > 620) || (rms > rmsPrev * 1.65 && now - lastTriggerMs > 230);
+              if (stableFrames >= 3 && isNewAttack && NOTE_BY_MIDI[midi]) {
+                lastTriggeredMidi = midi;
+                lastTriggerMs = now;
+                handleIncomingNote(midi, freq, cents);
+              }
+            } else {
+              lastStableMidi = null;
+              stableFrames = 0;
+              if (rms < thres * 0.6) {
+                lastTriggeredMidi = null;
+              }
+            }
+            rmsPrev = rms;
+            micRaf = requestAnimationFrame(loop);
+          };
+          micRaf = requestAnimationFrame(loop);
+        } catch (err) {
+          showToast("無法開啟麥克風，請在 iPad 設定允許 Safari 使用麥克風！");
+        }
+      }
+
+      function stopMic() {
+        isListening = false;
+        cancelAnimationFrame(micRaf);
+        if (micStream) {
+          micStream.getTracks().forEach(t => t.stop());
+          micStream = null;
+        }
+        $("#btn-mic").classList.remove("listening");
+        $("#btn-mic-text").textContent = "點這裡開啟麥克風聽我彈鋼琴";
+        $("#mic-meter").style.width = "0%";
+        $("#heard-pill").textContent = "等待彈奏...";
+        $("#heard-pill").classList.remove("active");
+      }
+
+      /* ================= WEB MIDI ================= */
+      async function connectMidi() {
+        if (!navigator.requestMIDIAccess) {
+          showToast("iPad Safari 暫不支援網頁 USB MIDI，請使用綠色麥克風收音按鈕！");
+          return;
+        }
+        try {
+          midiAccess = await navigator.requestMIDIAccess();
+          let count = 0;
+          for (const input of midiAccess.inputs.values()) {
+            count++;
+            input.onmidimessage = (msg) => {
+              const [cmd, note, vel] = msg.data;
+              if ((cmd & 0xf0) === 0x90 && vel > 0) {
+                const meta = NOTE_BY_MIDI[note];
+                handleIncomingNote(note, meta ? meta.freq : 440, 0);
+              }
+            };
+          }
+          if (count > 0) {
+            $("#btn-midi").classList.add("connected");
+            $("#btn-midi-text").textContent = `已連接 MIDI (${count})`;
+            showToast("USB MIDI 電鋼琴已連接成功！");
+          } else {
+            showToast("沒偵測到 USB MIDI 裝置，請確認線材連接或改用麥克風！");
+          }
+        } catch {
+          showToast("MIDI 權限未允許，可改用麥克風收音。");
+        }
+      }
+
+      /* ================= VIEW & SETTINGS SYNC ================= */
+      function switchView(view) {
+        currentView = view;
+        if (view !== "practice") {
+          stopDemo();
+          if (metroTimer) toggleMetronome();
+        }
+        $$(".view").forEach(v => v.classList.remove("active"));
+        $(`#view-${view}`).classList.add("active");
+        $$(".nav-tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
+
+        if (view === "practice") renderPractice();
+        if (view === "game" && !gameRunning) {
+          $("#game-best").textContent = appState.highScore;
+          if (!$("#game-staff-wrap").innerHTML) {
+            $("#game-staff-wrap").innerHTML = buildStaffSVG([{ note: "C4", beats: 1 }], 0, true);
+          }
+        }
+        if (view === "free" && !$("#free-staff-wrap").innerHTML) {
+          $("#free-staff-wrap").innerHTML = buildStaffSVG([{ note: "C4", beats: 1 }], 0, true);
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function applySettingsUI() {
+        const s = appState.settings;
+        document.body.classList.toggle("stand-mode", s.standMode);
+        $("#btn-stand-mode").classList.toggle("active", s.standMode);
+        $("#sw-stand").classList.toggle("on", s.standMode);
+        $("#sw-solfege").classList.toggle("on", s.showSolfege);
+        $("#sw-jianpu").classList.toggle("on", s.showJianpu);
+        $("#sw-assist").classList.toggle("on", s.assistMode);
+        $("#range-sensitivity").value = s.sensitivity;
+
+        const sensLabels = { 1: "偏低（環境吵雜時）", 2: "略低", 3: "標準（適合安靜房間）", 4: "靈敏（距離較遠）", 5: "超靈敏（輕輕彈也聽得到）" };
+        $("#sens-desc").textContent = sensLabels[s.sensitivity];
+
+        const modePill = $("#btn-toggle-mode");
+        modePill.classList.toggle("assist", s.assistMode);
+        $("#mode-label-full").textContent = s.assistMode ? "輔助觸控模式" : "純收音模式";
+        $("#mode-label-short").textContent = s.assistMode ? "觸控" : "純收音";
+        $("#keyboard-mode-hint").textContent = s.assistMode
+          ? "輔助觸控模式已開啟：可直接點擊發光琴鍵並播放鋼琴音色"
+          : "發光琴鍵指引（目前為純收音模式，請在真實鋼琴上彈奏）";
+
+        if (currentView === "practice") renderPractice();
+      }
+
+      function openModal(id) { $(`#${id}`).classList.add("open"); }
+      function closeModal(id) { $(`#${id}`).classList.remove("open"); }
+
+      /* ================= WIRE EVENTS ================= */
+      $$(".nav-tab").forEach(tab => tab.addEventListener("click", () => switchView(tab.dataset.view)));
+      $("#btn-mic").addEventListener("click", toggleMic);
+      $("#btn-midi").addEventListener("click", connectMidi);
+      $("#btn-start-first").addEventListener("click", () => openLevel(1));
+      $("#btn-open-settings").addEventListener("click", () => openModal("modal-settings"));
+      $("#btn-help").addEventListener("click", () => openModal("modal-help"));
+      $("#btn-toggle-mode").addEventListener("click", () => {
+        appState.settings.assistMode = !appState.settings.assistMode;
+        saveState();
+        applySettingsUI();
+        showToast(appState.settings.assistMode ? "已切換為「輔助觸控模式」：可直接點琴鍵發聲！" : "已切換為「純收音模式」：專心聽真實鋼琴！");
+      });
+      $("#btn-stand-mode").addEventListener("click", () => {
+        appState.settings.standMode = !appState.settings.standMode;
+        saveState();
+        applySettingsUI();
+        showToast(appState.settings.standMode ? "已開啟「譜架放大模式」！" : "已切回標準 iPad 尺寸");
+      });
+
+      $("#sw-stand").addEventListener("click", () => { appState.settings.standMode = !appState.settings.standMode; saveState(); applySettingsUI(); });
+      $("#sw-solfege").addEventListener("click", () => { appState.settings.showSolfege = !appState.settings.showSolfege; saveState(); applySettingsUI(); });
+      $("#sw-jianpu").addEventListener("click", () => { appState.settings.showJianpu = !appState.settings.showJianpu; saveState(); applySettingsUI(); });
+      $("#sw-assist").addEventListener("click", () => { appState.settings.assistMode = !appState.settings.assistMode; saveState(); applySettingsUI(); });
+      $("#range-sensitivity").addEventListener("input", (e) => {
+        appState.settings.sensitivity = Number(e.target.value);
+        saveState();
+        applySettingsUI();
+      });
+
+      $$("[data-close]").forEach(btn => btn.addEventListener("click", () => closeModal(btn.dataset.close)));
+      $$(".modal-backdrop").forEach(m => m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("open"); }));
+
+      $("#btn-reset-progress").addEventListener("click", () => {
+        if (!confirm("確定要清除所有星星與最高分紀錄嗎？")) return;
+        appState.stars = {};
+        appState.highScore = 0;
+        saveState();
+        renderMap();
+        showToast("進度已清除，隨時可以重新冒險！");
+      });
+
+      // Practice controls
+      $("#btn-back-map").addEventListener("click", () => switchView("map"));
+      $("#btn-prev-level").addEventListener("click", () => { if (currentLevelId > 1) openLevel(currentLevelId - 1); });
+      $("#btn-next-level").addEventListener("click", () => { if (currentLevelId < LEVELS.length) openLevel(currentLevelId + 1); });
+      $("#btn-demo-play").addEventListener("click", toggleDemo);
+      $("#btn-metronome").addEventListener("click", toggleMetronome);
+      $("#btn-restart-level").addEventListener("click", () => openLevel(currentLevelId));
+      $("#btn-skip-note").addEventListener("click", () => {
+        const lv = getCurrentLevel();
+        if (noteIndex < lv.notes.length - 1) {
+          noteIndex++;
+          renderPractice();
+        } else {
+          finishLevel(lv);
+        }
+      });
+
+      $("#btn-complete-retry").addEventListener("click", () => { closeModal("modal-complete"); openLevel(currentLevelId); });
+      $("#btn-complete-map").addEventListener("click", () => { closeModal("modal-complete"); switchView("map"); });
+      $("#btn-complete-next").addEventListener("click", () => { closeModal("modal-complete"); openLevel(Math.min(LEVELS.length, currentLevelId + 1)); });
+
+      // Mini games
+      $$("[data-gamemode]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          gameMode = btn.dataset.gamemode;
+          $$("[data-gamemode]").forEach(b => b.classList.toggle("active", b === btn));
+          if (gameRunning) pickNextGameNote();
+        });
+      });
+      $("#btn-game-start").addEventListener("click", startGame);
+      $("#btn-game-replay-tone").addEventListener("click", () => {
+        if (gameTarget) playPianoTone(gameTarget.freq, 0.75, 0.25);
+      });
+
+      // Free play
+      $("#btn-free-clear").addEventListener("click", () => {
+        freeHistory = [];
+        $("#free-history").innerHTML = `<span style="color:#94A3B8; font-size:0.9rem; font-weight:600;">彈出第一個音就會出現在這裡喔！</span>`;
+      });
+
+      /* ================= INIT ================= */
+      renderPiano("#practice-piano", "practice");
+      renderPiano("#game-piano", "game");
+      renderPiano("#free-piano", "free");
+      applySettingsUI();
+      renderMap();
+    })();
+  </script>
+</body>
+</html>
