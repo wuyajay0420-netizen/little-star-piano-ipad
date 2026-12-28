@@ -2741,27 +2741,30 @@
       }
 
       /* ================= TREBLE CLEF SVG RENDERER ================= */
-      // Practice staff is drawn big (Simply Piano style): wide viewBox, large
-      // line spacing, noteheads, clef and finger numbers. Single-note mode
-      // (mini game / free play) keeps the compact geometry.
+      // Practice staff area stays big (Simply Piano style): wide viewBox and
+      // large line spacing, but noteheads are ~76% of the previous size and
+      // spacing is tighter so 14 notes fit on one screen for lookahead.
+      // Single-note mode (mini game / free play) keeps the compact geometry.
       function buildStaffSVG(notesList, activeIdx = 0, singleMode = false) {
         const cfg = singleMode
           ? { width: 320, height: 195, leftPad: 105, stepPx: 9, baseY: 150, clefSize: 110, clefX: 30, clefY: 130,
               headRx: 11.5, headRy: 8.5, stemLen: 44, stemOff: 10.5, accSize: 22, accOff: 25, ledgerHalf: 20 }
-          : { width: 1180, height: 300, leftPad: 175, stepPx: 13, baseY: 210, clefSize: 165, clefX: 38, clefY: 192,
-              headRx: 17, headRy: 12.5, stemLen: 66, stemOff: 15, accSize: 34, accOff: 37, ledgerHalf: 30 };
+          : { width: 1180, height: 300, leftPad: 150, stepPx: 13, baseY: 210, clefSize: 155, clefX: 34, clefY: 190,
+              headRx: 13, headRy: 9.5, stemLen: 52, stemOff: 11.5, accSize: 26, accOff: 28, ledgerHalf: 23 };
         const stepToY = (step) => cfg.baseY - step * cfg.stepPx;
         const lineYs = [2, 4, 6, 8, 10].map(step => stepToY(step)); // E4 G4 B4 D5 F5
 
         let windowNotes = notesList;
         let startOffset = 0;
         if (!singleMode && notesList.length > 0) {
-          const perPage = 8;
-          startOffset = Math.floor(activeIdx / perPage) * perPage;
+          // Sliding window: keep the current note 3rd from the left so the
+          // player can preview ~10 upcoming notes; never sticks to an edge.
+          const perPage = 14;
+          startOffset = Math.max(0, Math.min(activeIdx - 3, notesList.length - perPage));
           windowNotes = notesList.slice(startOffset, startOffset + perPage);
         }
 
-        const spacing = singleMode ? 0 : Math.min(122, (cfg.width - cfg.leftPad - 36) / Math.max(1, windowNotes.length));
+        const spacing = singleMode ? 0 : Math.min(90, (cfg.width - cfg.leftPad - 36) / Math.max(1, windowNotes.length));
 
         let svg = `<svg viewBox="0 0 ${cfg.width} ${cfg.height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五線譜">`;
         // Subtle warm background tint for active column
@@ -2769,7 +2772,8 @@
           const localActive = activeIdx - startOffset;
           if (localActive >= 0 && localActive < windowNotes.length) {
             const cx = cfg.leftPad + localActive * spacing + spacing * 0.5;
-            svg += `<rect x="${cx - 52}" y="14" width="104" height="272" rx="22" fill="#FFF2E8" stroke="#FBCBB5" stroke-width="2.5" />`;
+            const hlW = Math.min(84, spacing * 0.94);
+            svg += `<rect x="${cx - hlW / 2}" y="14" width="${hlW}" height="272" rx="18" fill="#FFF2E8" stroke="#FBCBB5" stroke-width="2.5" />`;
           }
         }
 
@@ -2801,12 +2805,12 @@
           for (let ls = 0; ls >= meta.staffStep && ls >= -6; ls -= 2) {
             if (meta.staffStep <= ls) {
               const ly = stepToY(ls);
-              svg += `<line x1="${x - cfg.ledgerHalf}" y1="${ly}" x2="${x + cfg.ledgerHalf}" y2="${ly}" stroke="${strokeCol}" stroke-width="${singleMode ? 2.4 : 3.4}" stroke-linecap="round" />`;
+              svg += `<line x1="${x - cfg.ledgerHalf}" y1="${ly}" x2="${x + cfg.ledgerHalf}" y2="${ly}" stroke="${strokeCol}" stroke-width="${singleMode ? 2.4 : 2.8}" stroke-linecap="round" />`;
             }
           }
           for (let ls = 12; ls <= meta.staffStep; ls += 2) {
             const ly = stepToY(ls);
-            svg += `<line x1="${x - cfg.ledgerHalf}" y1="${ly}" x2="${x + cfg.ledgerHalf}" y2="${ly}" stroke="${strokeCol}" stroke-width="${singleMode ? 2.4 : 3.4}" stroke-linecap="round" />`;
+            svg += `<line x1="${x - cfg.ledgerHalf}" y1="${ly}" x2="${x + cfg.ledgerHalf}" y2="${ly}" stroke="${strokeCol}" stroke-width="${singleMode ? 2.4 : 2.8}" stroke-linecap="round" />`;
           }
 
           // Accidental sharp/flat
@@ -2816,39 +2820,39 @@
 
           // Glow ring on current note
           if (isCurrent) {
-            svg += `<ellipse cx="${x}" cy="${y}" rx="${cfg.headRx + 10}" ry="${cfg.headRy + 7}" fill="rgba(255, 107, 74, 0.18)" />`;
+            svg += `<ellipse cx="${x}" cy="${y}" rx="${cfg.headRx + 7}" ry="${cfg.headRy + 5}" fill="rgba(255, 107, 74, 0.18)" />`;
           }
 
           // Notehead
-          svg += `<ellipse cx="${x}" cy="${y}" rx="${isHollow ? cfg.headRx + 0.5 : cfg.headRx}" ry="${isHollow ? cfg.headRy + 0.5 : cfg.headRy}" transform="rotate(-14 ${x} ${y})" fill="${isHollow ? '#FFFFFF' : fillCol}" stroke="${strokeCol}" stroke-width="${isHollow ? 4.2 : 2.6}" />`;
+          svg += `<ellipse cx="${x}" cy="${y}" rx="${isHollow ? cfg.headRx + 0.5 : cfg.headRx}" ry="${isHollow ? cfg.headRy + 0.5 : cfg.headRy}" transform="rotate(-14 ${x} ${y})" fill="${isHollow ? '#FFFFFF' : fillCol}" stroke="${strokeCol}" stroke-width="${isHollow ? 3.4 : 2.2}" />`;
 
           // Stem
           if (hasStem) {
             const stemUp = meta.staffStep < 4;
             const sx = stemUp ? x + cfg.stemOff : x - cfg.stemOff;
             const sy2 = stemUp ? y - cfg.stemLen : y + cfg.stemLen;
-            svg += `<line x1="${sx}" y1="${y}" x2="${sx}" y2="${sy2}" stroke="${strokeCol}" stroke-width="${singleMode ? 2.8 : 4}" stroke-linecap="round" />`;
+            svg += `<line x1="${sx}" y1="${y}" x2="${sx}" y2="${sy2}" stroke="${strokeCol}" stroke-width="${singleMode ? 2.8 : 3.2}" stroke-linecap="round" />`;
           }
 
           if (!singleMode) {
             // Finger number above the staff (Simply Piano style)
             if (item.finger) {
-              svg += `<text x="${x}" y="58" font-size="27" font-weight="900" fill="${isCurrent ? '#C2410C' : (isDone ? '#059669' : '#475569')}" text-anchor="middle">${item.finger}</text>`;
+              svg += `<text x="${x}" y="58" font-size="21" font-weight="900" fill="${isCurrent ? '#C2410C' : (isDone ? '#059669' : '#475569')}" text-anchor="middle">${item.finger}</text>`;
             }
             // Beat dot hint / checkmark above the finger number
             if (item.beats === 4 || item.beats === 2) {
-              svg += `<text x="${x}" y="30" font-size="16" font-weight="800" fill="${fillCol}" text-anchor="middle">${item.beats}拍</text>`;
+              svg += `<text x="${x}" y="32" font-size="13" font-weight="800" fill="${fillCol}" text-anchor="middle">${item.beats}拍</text>`;
             } else if (isDone) {
-              svg += `<text x="${x}" y="30" font-size="19" font-weight="900" fill="#10B981" text-anchor="middle">✓</text>`;
+              svg += `<text x="${x}" y="32" font-size="15" font-weight="900" fill="#10B981" text-anchor="middle">✓</text>`;
             }
             // Labels below staff
             if (appState.settings.showSolfege) {
-              svg += `<text x="${x}" y="254" font-size="${isCurrent ? 22 : 19}" font-weight="800" fill="${isCurrent ? '#C2410C' : (isDone ? '#059669' : '#334155')}" text-anchor="middle">${meta.solfege}</text>`;
+              svg += `<text x="${x}" y="254" font-size="${isCurrent ? 18 : 16}" font-weight="800" fill="${isCurrent ? '#C2410C' : (isDone ? '#059669' : '#334155')}" text-anchor="middle">${meta.solfege}</text>`;
             }
             if (appState.settings.showJianpu) {
-              svg += `<text x="${x}" y="282" font-size="17" font-weight="700" fill="${isCurrent ? '#EB5E3C' : '#64748B'}" text-anchor="middle">${meta.jianpu}</text>`;
+              svg += `<text x="${x}" y="280" font-size="14" font-weight="700" fill="${isCurrent ? '#EB5E3C' : '#64748B'}" text-anchor="middle">${meta.jianpu}</text>`;
             } else if (item.lyric) {
-              svg += `<text x="${x}" y="282" font-size="16" font-weight="700" fill="#64748B" text-anchor="middle">${item.lyric}</text>`;
+              svg += `<text x="${x}" y="280" font-size="13" font-weight="700" fill="#64748B" text-anchor="middle">${item.lyric}</text>`;
             }
           }
         });
