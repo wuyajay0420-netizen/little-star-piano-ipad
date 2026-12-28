@@ -297,7 +297,7 @@
         height: 40px;
       }
       .brand-title {
-        font-size: 1.02rem;
+        font-size: 0.95rem;
       }
       .brand-sub {
         display: none;
@@ -1033,7 +1033,7 @@
       border: 1.5px solid var(--border);
       border-radius: 24px;
       box-shadow: var(--shadow-md);
-      padding: 14px 20px 16px;
+      padding: 10px 14px 8px;
       position: relative;
       overflow: hidden;
     }
@@ -1044,7 +1044,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 2px;
     }
 
     .target-callout {
@@ -1096,13 +1096,12 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 196px;
     }
 
     .staff-svg-wrap svg {
       width: 100%;
       height: auto;
-      max-height: 235px;
+      max-height: min(42dvh, 370px);
       display: block;
     }
 
@@ -1112,7 +1111,7 @@
       border: 1.5px solid var(--border);
       border-radius: 24px;
       box-shadow: var(--shadow-md);
-      padding: 16px 16px 18px;
+      padding: 10px 12px 12px;
     }
 
     .keyboard-legend {
@@ -1121,8 +1120,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
-      font-size: 0.88rem;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--text-muted);
     }
@@ -1150,7 +1149,7 @@
     .piano-wrap {
       width: 100%;
       position: relative;
-      height: clamp(185px, 27dvh, 250px);
+      height: clamp(104px, 15dvh, 138px);
       user-select: none;
       -webkit-user-select: none;
       touch-action: manipulation;
@@ -1158,45 +1157,50 @@
 
     .white-keys {
       display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(15, 1fr);
+      gap: 2px;
       height: 100%;
     }
 
     .piano-key.white {
       position: relative;
       background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF7 84%, #F2EAE0 100%);
-      border: 2px solid #DDD1BF;
-      border-bottom-width: 6px;
-      border-radius: 0 0 14px 14px;
+      border: 1.5px solid #DDD1BF;
+      border-bottom-width: 4px;
+      border-radius: 0 0 8px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      padding: 10px 2px 12px;
+      padding: 4px 1px 6px;
       transition: transform 0.08s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
 
     .piano-key.white.middle-c::before {
       content: "★";
       position: absolute;
-      bottom: 62px;
-      font-size: 0.95rem;
+      bottom: 40px;
+      font-size: 0.8rem;
       color: var(--coral);
     }
 
     .piano-key.white .key-solfege {
-      font-size: 1.05rem;
+      font-size: 0.92rem;
       font-weight: 900;
       color: #1F2937;
       line-height: 1.1;
     }
 
     .piano-key.white .key-note {
-      font-size: 0.72rem;
+      font-size: 0.62rem;
       font-weight: 700;
       color: #7D8796;
       margin-top: 2px;
+    }
+
+    .piano-key.white.extra .key-solfege {
+      font-size: 0.76rem;
+      color: #8A93A2;
     }
 
     .piano-key.white .key-color-bar {
@@ -1249,21 +1253,21 @@
     .piano-key.black {
       position: absolute;
       top: 0;
-      width: 5.2%;
+      width: 3.7%;
       height: 100%;
       transform: translateX(-50%);
       background: linear-gradient(180deg, #334155 0%, #1E293B 75%, #0F172A 100%);
       border: 2px solid #0F172A;
-      border-bottom-width: 5px;
-      border-radius: 0 0 10px 10px;
+      border-bottom-width: 4px;
+      border-radius: 0 0 6px 6px;
       pointer-events: auto;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      padding-bottom: 8px;
+      padding-bottom: 4px;
       color: rgba(255, 255, 255, 0.85);
-      font-size: 0.68rem;
+      font-size: 0.55rem;
       font-weight: 800;
       box-shadow: 0 6px 12px rgba(15, 23, 42, 0.28);
       z-index: 4;
@@ -1295,11 +1299,11 @@
 
     .finger-bubble {
       position: absolute;
-      bottom: 86px;
+      bottom: 42px;
       left: 50%;
       transform: translateX(-50%);
-      min-width: 34px;
-      height: 34px;
+      min-width: 30px;
+      height: 30px;
       padding: 0 8px;
       border-radius: var(--radius-pill);
       background: var(--coral);
@@ -1315,10 +1319,10 @@
 
     .piano-key.black .finger-bubble {
       bottom: auto;
-      top: 12px;
-      min-width: 28px;
-      height: 28px;
-      font-size: 0.9rem;
+      top: 8px;
+      min-width: 26px;
+      height: 26px;
+      font-size: 0.85rem;
       background: #FFF;
       color: #C2410C;
     }
@@ -1354,7 +1358,7 @@
         padding-bottom: 10px;
       }
       .practice-shell, .game-shell {
-        gap: 9px;
+        gap: 7px;
       }
       .practice-topbar, .game-top {
         padding: 8px 14px;
@@ -1373,11 +1377,8 @@
       .staff-header {
         margin-bottom: 2px;
       }
-      .staff-svg-wrap {
-        min-height: 145px;
-      }
       .staff-svg-wrap svg {
-        max-height: 170px;
+        max-height: 35dvh;
       }
       .game-stage {
         padding: 12px 16px;
@@ -1408,20 +1409,20 @@
         display: block;
       }
       .keyboard-card {
-        padding: 10px 14px 12px;
+        padding: 8px 12px 10px;
       }
       .keyboard-legend {
-        margin-bottom: 8px;
-        font-size: 0.82rem;
+        margin-bottom: 5px;
+        font-size: 0.78rem;
       }
       .piano-wrap {
-        height: 178px;
+        height: 112px;
       }
       .piano-key.white.middle-c::before {
-        bottom: 54px;
+        bottom: 38px;
       }
       .finger-bubble {
-        bottom: 72px;
+        bottom: 40px;
       }
     }
 
@@ -1703,6 +1704,82 @@
       margin: 12px 0;
     }
 
+    /* ================= ANIMAL REWARDS ================= */
+    .animal-house {
+      background: linear-gradient(135deg, #FFF6DD 0%, #FFE9F3 100%);
+      border: 1.5px solid #F2DFAC;
+      border-radius: 24px;
+      box-shadow: var(--shadow-sm);
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+    }
+    .animal-house-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #7C4A03;
+      white-space: nowrap;
+    }
+    .animal-collection {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+      min-width: 180px;
+    }
+    .animal-slot {
+      width: 62px;
+      height: 72px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.85);
+      border: 2px dashed #E4C87F;
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+    }
+    .animal-slot.filled { border-style: solid; border-color: #F5A623; }
+    .animal-slot .animal-name {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: #7C4A03;
+      line-height: 1;
+      margin-top: -6px;
+    }
+    .animal-progress {
+      font-weight: 800;
+      color: #7C4A03;
+      font-size: 0.95rem;
+    }
+    .animal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .animal-choice {
+      border: 2px solid var(--border-strong);
+      background: #FFFBF4;
+      border-radius: 20px;
+      padding: 14px 6px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-weight: 900;
+      color: #334155;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    .animal-choice:hover, .animal-choice:focus-visible {
+      transform: translateY(-3px) scale(1.04);
+      border-color: var(--gold);
+      background: #FFF6DD;
+    }
+    .animal-choice .animal-emoji { font-size: 3rem; line-height: 1.1; }
+    .animal-choice .animal-owned { font-size: 0.72rem; color: var(--text-muted); font-weight: 700; }
+
     .toast {
       position: fixed;
       bottom: calc(22px + var(--safe-bottom));
@@ -1856,13 +1933,13 @@
         <div class="stat-card">
           <div class="stat-card-label">已收集星星</div>
           <div class="stat-card-value" style="color: #F59E0B;">
-            <span>⭐</span><span id="stat-stars">0</span><span class="denom">/30</span>
+            <span>⭐</span><span id="stat-stars">0</span><span class="denom" id="stat-stars-max">/45</span>
           </div>
         </div>
         <div class="stat-card">
           <div class="stat-card-label">完成關卡</div>
           <div class="stat-card-value" style="color: #10B981;">
-            <span id="stat-levels">0</span><span class="denom">/10</span>
+            <span id="stat-levels">0</span><span class="denom" id="stat-levels-max">/15</span>
           </div>
         </div>
         <div class="stat-card">
@@ -1871,6 +1948,13 @@
             <span id="stat-highscore">0</span>
           </div>
         </div>
+      </div>
+
+      <div class="animal-house" id="animal-house">
+        <div class="animal-house-title">🏠 我的小動物小屋</div>
+        <div class="animal-collection" id="animal-collection"></div>
+        <div class="animal-progress" id="animal-progress"></div>
+        <button class="btn-primary" id="btn-choose-animal" style="display:none;">🎁 選一隻小動物</button>
       </div>
 
       <div class="section-header">
@@ -1943,11 +2027,11 @@
       <div class="game-shell">
         <div class="game-top">
           <div class="game-mode-tabs">
-            <button class="btn-chip active" data-gamemode="sight" id="gm-sight">👀 看譜快問快答</button>
+            <button class="btn-chip active" data-gamemode="sight" id="gm-sight">📝 五線譜自由測驗</button>
             <button class="btn-chip" data-gamemode="ear" id="gm-ear">👂 聽音小偵探</button>
           </div>
           <div class="game-stats">
-            <div class="mini-stat">⏱ <span id="game-timer">60</span> 秒</div>
+            <div class="mini-stat"><span id="game-timer-label">📝 第</span> <span id="game-timer">0</span> <span id="game-timer-unit">/ 10 題</span></div>
             <div class="mini-stat">得分 <span id="game-score" style="color:#2B8AE8;">0</span></div>
             <div class="mini-stat">🔥 連對 <span id="game-streak" style="color:#F59E0B;">0</span></div>
             <div class="mini-stat">最高 <span id="game-best" style="color:#10B981;">0</span></div>
@@ -1956,7 +2040,7 @@
         </div>
 
         <div class="game-stage">
-          <h3 class="game-prompt" id="game-prompt">準備好了嗎？按下「開始挑戰」，60 秒內彈出越多音越高分！</h3>
+          <h3 class="game-prompt" id="game-prompt">五線譜自由測驗：10 題共 100 分，60 分選普通小動物、80 分選特別小動物、滿分再多一隻滿分限定動物！</h3>
           <div class="game-staff-box" id="game-staff-wrap"></div>
           <div style="display:flex; justify-content:center; gap:10px; margin-bottom:10px;">
             <button class="btn-chip" id="btn-game-replay-tone" style="display:none;">🔊 再聽一次這個音</button>
@@ -2104,6 +2188,16 @@
     </div>
   </div>
 
+  <!-- ================= ANIMAL REWARD MODAL ================= -->
+  <div class="modal-backdrop" id="modal-animals" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align:center; max-width:640px;">
+      <h3 class="modal-title" style="margin-right:0;" id="animal-modal-title">🎉 集滿 10 顆星星！</h3>
+      <p style="font-size:1.05rem; color:var(--text-muted); margin:0;" id="animal-modal-desc">選一隻你最喜歡的小動物，牠會住進你的小屋喔！</p>
+      <div class="animal-grid" id="animal-grid"></div>
+      <button class="btn-secondary" data-close="modal-animals" id="btn-animal-later">等一下再選</button>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -2112,6 +2206,10 @@
 
       /* ================= MUSICAL DEFINITIONS ================= */
       const WHITE_KEYS = [
+        { note: "F3", midi: 53, solfege: "Fa", jianpu: "4", color: "#51CF66", staffStep: -4, freq: 174.61, extra: true },
+        { note: "G3", midi: 55, solfege: "So", jianpu: "5", color: "#339AF0", staffStep: -3, freq: 196.00, extra: true },
+        { note: "A3", midi: 57, solfege: "La", jianpu: "6", color: "#748FFC", staffStep: -2, freq: 220.00, extra: true },
+        { note: "B3", midi: 59, solfege: "Si", jianpu: "7", color: "#CC5DE8", staffStep: -1, freq: 246.94, extra: true },
         { note: "C4", midi: 60, solfege: "Do", jianpu: "1", color: "#FF6B6B", staffStep: 0, freq: 261.63, middleC: true },
         { note: "D4", midi: 62, solfege: "Re", jianpu: "2", color: "#FFA94D", staffStep: 1, freq: 293.66 },
         { note: "E4", midi: 64, solfege: "Mi", jianpu: "3", color: "#FFD43B", staffStep: 2, freq: 329.63 },
@@ -2122,23 +2220,47 @@
         { note: "C5", midi: 72, solfege: "Do'", jianpu: "1̇", color: "#FF6B6B", staffStep: 7, freq: 523.25 },
         { note: "D5", midi: 74, solfege: "Re'", jianpu: "2̇", color: "#FFA94D", staffStep: 8, freq: 587.33 },
         { note: "E5", midi: 76, solfege: "Mi'", jianpu: "3̇", color: "#FFD43B", staffStep: 9, freq: 659.25 },
+        { note: "F5", midi: 77, solfege: "Fa'", jianpu: "4̇", color: "#51CF66", staffStep: 10, freq: 698.46, extra: true },
       ];
 
-      // Black key positions are percentage left based on 10 white keys (each 10%)
+      // Black key positions are percentage left based on 15 white keys (each ~6.67%)
       const BLACK_KEYS = [
-        { note: "C#4", midi: 61, solfege: "#Do", jianpu: "#1", staffStep: 0, accidental: "♯", freq: 277.18, pos: 10 },
-        { note: "D#4", midi: 63, solfege: "#Re", jianpu: "#2", staffStep: 1, accidental: "♯", freq: 311.13, pos: 20 },
-        { note: "F#4", midi: 66, solfege: "#Fa", jianpu: "#4", staffStep: 3, accidental: "♯", freq: 369.99, pos: 40 },
-        { note: "G#4", midi: 68, solfege: "#So", jianpu: "#5", staffStep: 4, accidental: "♯", freq: 415.30, pos: 50 },
-        { note: "Bb4", midi: 70, solfege: "bSi", jianpu: "b7", staffStep: 6, accidental: "♭", freq: 466.16, pos: 60 },
+        { note: "F#3", midi: 54, solfege: "#Fa", jianpu: "#4", staffStep: -4, accidental: "♯", freq: 185.00, pos: 6.67 },
+        { note: "G#3", midi: 56, solfege: "#So", jianpu: "#5", staffStep: -3, accidental: "♯", freq: 207.65, pos: 13.33 },
+        { note: "Bb3", midi: 58, solfege: "bSi", jianpu: "b7", staffStep: -1, accidental: "♭", freq: 233.08, pos: 20 },
+        { note: "C#4", midi: 61, solfege: "#Do", jianpu: "#1", staffStep: 0, accidental: "♯", freq: 277.18, pos: 33.33 },
+        { note: "D#4", midi: 63, solfege: "#Re", jianpu: "#2", staffStep: 1, accidental: "♯", freq: 311.13, pos: 40 },
+        { note: "F#4", midi: 66, solfege: "#Fa", jianpu: "#4", staffStep: 3, accidental: "♯", freq: 369.99, pos: 53.33 },
+        { note: "G#4", midi: 68, solfege: "#So", jianpu: "#5", staffStep: 4, accidental: "♯", freq: 415.30, pos: 60 },
+        { note: "Bb4", midi: 70, solfege: "bSi", jianpu: "b7", staffStep: 6, accidental: "♭", freq: 466.16, pos: 66.67 },
         { note: "C#5", midi: 73, solfege: "#Do'", jianpu: "#1̇", staffStep: 7, accidental: "♯", freq: 554.37, pos: 80 },
-        { note: "D#5", midi: 75, solfege: "#Re'", jianpu: "#2̇", staffStep: 8, accidental: "♯", freq: 622.25, pos: 90 },
+        { note: "D#5", midi: 75, solfege: "#Re'", jianpu: "#2̇", staffStep: 8, accidental: "♯", freq: 622.25, pos: 86.67 },
       ];
 
       const ALL_KEYS = [...WHITE_KEYS, ...BLACK_KEYS];
       const NOTE_BY_NAME = Object.fromEntries(ALL_KEYS.map(k => [k.note, k]));
       NOTE_BY_NAME["A#4"] = NOTE_BY_NAME["Bb4"];
+      NOTE_BY_NAME["A#3"] = NOTE_BY_NAME["Bb3"];
       const NOTE_BY_MIDI = Object.fromEntries(ALL_KEYS.map(k => [k.midi, k]));
+
+      // pool: normal = 星星/測驗60分, special = 測驗80分, rare = 測驗滿分限定
+      const ANIMALS = [
+        { id: "rabbit", emoji: "🐰", name: "小兔子", pool: "normal" },
+        { id: "cat", emoji: "🐱", name: "小貓咪", pool: "normal" },
+        { id: "dog", emoji: "🐶", name: "小狗", pool: "normal" },
+        { id: "panda", emoji: "🐼", name: "熊貓", pool: "normal" },
+        { id: "penguin", emoji: "🐧", name: "企鵝", pool: "normal" },
+        { id: "fox", emoji: "🦊", name: "小狐狸", pool: "normal" },
+        { id: "koala", emoji: "🐨", name: "無尾熊", pool: "normal" },
+        { id: "unicorn", emoji: "🦄", name: "獨角獸", pool: "special" },
+        { id: "owl", emoji: "🦉", name: "貓頭鷹", pool: "special" },
+        { id: "flamingo", emoji: "🦩", name: "紅鶴", pool: "special" },
+        { id: "turtle", emoji: "🐢", name: "小海龜", pool: "special" },
+        { id: "rainbow-dragon", emoji: "🐲", name: "彩虹龍", pool: "rare" },
+        { id: "golden-cat", emoji: "🐈", name: "金色小貓", pool: "rare" },
+        { id: "crystal-deer", emoji: "🦌", name: "水晶小鹿", pool: "rare" },
+      ];
+      const ANIMAL_BY_ID = Object.fromEntries(ANIMALS.map(a => [a.id, a]));
 
       const FINGER_NAMES = {
         1: "1 拇指",
@@ -2323,6 +2445,88 @@
             n("C4",1,1,"Do"), n("E4",1,2,"Mi"), n("A4",1,4,"La"), n("B4",2,5,"Si"),
             n("E4",1,2,"Mi"), n("C5",1,4,"Do"), n("B4",1,3,"Si"), n("A4",4,1,"La")
           ]
+        },
+        {
+          id: 11,
+          category: "basic",
+          badge: "第 11 關・基礎・聖誕",
+          title: "Jingle Bells 鈴兒響叮噹",
+          desc: "難度 ★★☆☆☆・簡單單手版，全白鍵",
+          color: "linear-gradient(135deg, #34D399, #059669)",
+          icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>`,
+          notes: [
+            n("E4",1,3,"叮"), n("E4",1,3,"叮"), n("E4",2,3,"噹"), n("E4",1,3,"叮"), n("E4",1,3,"叮"), n("E4",2,3,"噹"),
+            n("E4",1,3,"叮"), n("G4",1,5,"鈴"), n("C4",1,1,"兒"), n("D4",1,2,"響"), n("E4",4,3,"叮噹"),
+            n("F4",1,4,"鈴"), n("F4",1,4,"聲"), n("F4",1,4,"多"), n("F4",1,4,"清"), n("F4",1,4,"脆"), n("E4",1,3,"叮"), n("E4",1,3,"叮"), n("E4",1,3,"噹"), n("E4",1,3,"叮"),
+            n("E4",1,3,"叮"), n("D4",1,2,"鈴"), n("D4",1,2,"兒"), n("E4",1,3,"響"), n("D4",2,2,"叮"), n("G4",2,5,"噹"),
+            n("E4",1,3,"叮"), n("E4",1,3,"叮"), n("E4",2,3,"噹"), n("E4",1,3,"叮"), n("E4",1,3,"叮"), n("E4",2,3,"噹"),
+            n("E4",1,3,"叮"), n("G4",1,5,"鈴"), n("C4",1,1,"兒"), n("D4",1,2,"響"), n("E4",4,3,"叮噹"),
+            n("F4",1,4,"鈴"), n("F4",1,4,"聲"), n("F4",1,4,"多"), n("F4",1,4,"清"), n("F4",1,4,"脆"), n("E4",1,3,"叮"), n("E4",1,3,"叮"), n("E4",1,3,"噹"), n("E4",1,3,"叮"),
+            n("G4",1,5,"快"), n("G4",1,5,"樂"), n("F4",1,4,"的"), n("D4",1,2,"聖"), n("C4",4,1,"誕！")
+          ]
+        },
+        {
+          id: 12,
+          category: "basic",
+          badge: "第 12 關・基礎・聖誕",
+          title: "We Wish You a Merry Christmas",
+          desc: "難度 ★★☆☆☆・簡單單手版，拇指放 So",
+          color: "linear-gradient(135deg, #F87171, #DC2626)",
+          icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"></path></svg>`,
+          notes: [
+            n("G4",1,1,"We"), n("C5",1,4,"wish"), n("C5",1,4,"you"), n("D5",1,5,"a"), n("C5",1,4,"Mer-"), n("B4",1,3,"ry"), n("A4",1,2,"Christ-"), n("A4",2,2,"mas"),
+            n("D5",1,5,"We"), n("D5",1,5,"wish"), n("E5",1,5,"you"), n("D5",1,5,"a"), n("C5",1,4,"Mer-"), n("B4",1,3,"ry"), n("G4",1,1,"Christ-"), n("G4",2,1,"mas"),
+            n("E5",1,5,"We"), n("E5",1,5,"wish"), n("F5",1,5,"you"), n("E5",1,5,"a"), n("D5",1,5,"Mer-"), n("C5",1,4,"ry"), n("A4",1,2,"Christ-"), n("G4",1,1,"mas"),
+            n("G4",1,1,"and"), n("A4",1,2,"a"), n("D5",1,5,"hap-"), n("B4",1,3,"py"), n("C5",4,4,"New Year!")
+          ]
+        },
+        {
+          id: 13,
+          category: "song",
+          badge: "第 13 關・進階",
+          title: "寶可夢主題曲（簡化版）",
+          desc: "難度 ★★★☆☆・進階單手版，主旋律一句",
+          color: "linear-gradient(135deg, #FACC15, #EAB308)",
+          icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`,
+          notes: [
+            n("E4",1,3,"出"), n("G4",1,5,"發"), n("A4",2,5,"囉"), n("G4",1,5,"抓"), n("E4",1,3,"住"), n("D4",1,2,"夢"), n("E4",2,3,"想"),
+            n("E4",1,3,"勇"), n("G4",1,5,"敢"), n("A4",1,5,"向"), n("B4",1,5,"前"), n("A4",1,5,"衝"), n("G4",1,5,"呀"), n("E4",2,3,"衝"),
+            n("D4",1,2,"一"), n("E4",1,3,"起"), n("G4",1,5,"冒"), n("A4",1,5,"險"), n("G4",1,5,"去"), n("E4",1,3,"吧"), n("D4",1,2,"出"), n("C4",4,1,"發！")
+          ]
+        },
+        {
+          id: 14,
+          category: "song",
+          badge: "第 14 關・進階",
+          title: "海洋奇緣 How Far I'll Go（簡化版）",
+          desc: "難度 ★★★☆☆・進階單手版，副歌代表句",
+          color: "linear-gradient(135deg, #2DD4BF, #0D9488)",
+          icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"></path><path d="M2 18c2-3 4-3 6 0s4 3 6 0 4-3 6 0"></path></svg>`,
+          notes: [
+            n("E4",1,3,"海"), n("G4",1,5,"天"), n("A4",2,5,"一"), n("A4",1,5,"線"), n("G4",1,5,"在"), n("E4",1,3,"呼"), n("D4",2,2,"喚"),
+            n("E4",1,3,"我"), n("G4",1,5,"想"), n("A4",2,5,"去"), n("A4",1,5,"看"), n("B4",1,5,"看"), n("A4",1,5,"那"), n("G4",2,5,"遠"),
+            n("A4",1,5,"方"), n("B4",1,5,"的"), n("C5",2,5,"海"), n("B4",1,5,"洋"), n("A4",1,5,"有"), n("G4",1,5,"多"), n("E4",2,3,"遠"),
+            n("D4",1,2,"勇"), n("E4",1,3,"敢"), n("G4",1,5,"航"), n("A4",1,5,"行"), n("G4",1,5,"去"), n("E4",1,3,"探"), n("D4",1,2,"索"), n("C4",4,1,"吧！")
+          ]
+        },
+        {
+          id: 15,
+          category: "song",
+          badge: "第 15 關・進階",
+          title: "卡農 Canon（簡化版）",
+          desc: "難度 ★★★★☆・進階單手版，C 大調主旋律",
+          color: "linear-gradient(135deg, #A78BFA, #7C3AED)",
+          icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`,
+          notes: [
+            n("E5",2,5,"Mi"), n("D5",2,4,"Re"), n("C5",2,3,"Do"), n("B4",2,2,"Si"),
+            n("A4",1,1,"La"), n("G4",1,1,"So"), n("A4",1,2,"La"), n("B4",1,3,"Si"),
+            n("C5",1,4,"Do"), n("B4",1,3,"Si"), n("A4",1,2,"La"), n("G4",1,1,"So"),
+            n("F#4",1,2,"#Fa"), n("E4",1,1,"Mi"), n("F#4",1,2,"#Fa"), n("G4",2,3,"So"),
+            n("E5",2,5,"Mi"), n("D5",2,4,"Re"), n("C5",2,3,"Do"), n("B4",2,2,"Si"),
+            n("A4",1,1,"La"), n("G4",1,1,"So"), n("A4",1,2,"La"), n("B4",1,3,"Si"),
+            n("C5",2,4,"Do"), n("B4",1,3,"Si"), n("A4",1,2,"La"), n("G4",1,1,"So"),
+            n("F#4",1,2,"#Fa"), n("E4",1,1,"Mi"), n("F#4",1,2,"#Fa"), n("G4",4,3,"So")
+          ]
         }
       ];
 
@@ -2330,7 +2534,10 @@
       const STORAGE_KEY = "little_star_piano_ipad_v1";
       const defaultState = {
         stars: {}, // { levelId: 1..3 }
+        animals: [], // [{id, source}] chosen animals with where they came from
+        animalRewards: [], // pending quiz rewards [{pool, source}], settled once per quiz
         highScore: 0,
+        quizBest: 0,
         settingsVersion: 3,
         settings: {
           standMode: false,
@@ -2361,6 +2568,15 @@
           }
           return {
             stars: parsed.stars || {},
+            animals: Array.isArray(parsed.animals)
+              ? parsed.animals.map(a => typeof a === "string" ? { id: a, source: "星星" } : a)
+                  .filter(a => a && ANIMAL_BY_ID[a.id])
+                  .map(a => ({ id: a.id, source: String(a.source || "星星") }))
+              : [],
+            animalRewards: Array.isArray(parsed.animalRewards)
+              ? parsed.animalRewards.filter(r => r && ["normal", "special", "rare"].includes(r.pool))
+              : [],
+            quizBest: Number(parsed.quizBest) || 0,
             highScore: Number(parsed.highScore) || 0,
             settingsVersion: 3,
             settings
@@ -2394,6 +2610,9 @@
       let gameStreak = 0;
       let gameTarget = null;
       let gameTimerId = null;
+      let quizDone = 0;        // questions finished in sight quiz
+      let quizWrongThis = false;
+      let quizSettled = true;  // reward settled once per quiz session
 
       // Free play history
       let freeHistory = [];
@@ -2522,16 +2741,17 @@
       }
 
       /* ================= TREBLE CLEF SVG RENDERER ================= */
-      // Staff lines at y = 132 (E4), 114 (G4), 96 (B4), 78 (D5), 60 (F5). Step spacing = 9px.
-      function stepToY(step) {
-        return 150 - step * 9;
-      }
-
+      // Practice staff is drawn big (Simply Piano style): wide viewBox, large
+      // line spacing, noteheads, clef and finger numbers. Single-note mode
+      // (mini game / free play) keeps the compact geometry.
       function buildStaffSVG(notesList, activeIdx = 0, singleMode = false) {
-        const lineYs = [60, 78, 96, 114, 132];
-        const width = singleMode ? 320 : 840;
-        const height = singleMode ? 195 : 212;
-        const leftPad = singleMode ? 105 : 108;
+        const cfg = singleMode
+          ? { width: 320, height: 195, leftPad: 105, stepPx: 9, baseY: 150, clefSize: 110, clefX: 30, clefY: 130,
+              headRx: 11.5, headRy: 8.5, stemLen: 44, stemOff: 10.5, accSize: 22, accOff: 25, ledgerHalf: 20 }
+          : { width: 1180, height: 300, leftPad: 175, stepPx: 13, baseY: 210, clefSize: 165, clefX: 38, clefY: 192,
+              headRx: 17, headRy: 12.5, stemLen: 66, stemOff: 15, accSize: 34, accOff: 37, ledgerHalf: 30 };
+        const stepToY = (step) => cfg.baseY - step * cfg.stepPx;
+        const lineYs = [2, 4, 6, 8, 10].map(step => stepToY(step)); // E4 G4 B4 D5 F5
 
         let windowNotes = notesList;
         let startOffset = 0;
@@ -2541,25 +2761,25 @@
           windowNotes = notesList.slice(startOffset, startOffset + perPage);
         }
 
-        const spacing = singleMode ? 0 : Math.min(88, (width - leftPad - 40) / Math.max(1, windowNotes.length));
+        const spacing = singleMode ? 0 : Math.min(122, (cfg.width - cfg.leftPad - 36) / Math.max(1, windowNotes.length));
 
-        let svg = `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五線譜">`;
+        let svg = `<svg viewBox="0 0 ${cfg.width} ${cfg.height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五線譜">`;
         // Subtle warm background tint for active column
         if (!singleMode && windowNotes.length > 0) {
           const localActive = activeIdx - startOffset;
           if (localActive >= 0 && localActive < windowNotes.length) {
-            const cx = leftPad + localActive * spacing + spacing * 0.5;
-            svg += `<rect x="${cx - 32}" y="22" width="64" height="174" rx="18" fill="#FFF2E8" stroke="#FBCBB5" stroke-width="2" />`;
+            const cx = cfg.leftPad + localActive * spacing + spacing * 0.5;
+            svg += `<rect x="${cx - 52}" y="14" width="104" height="272" rx="22" fill="#FFF2E8" stroke="#FBCBB5" stroke-width="2.5" />`;
           }
         }
 
-        // 5 staff lines
+        // 5 staff lines, spanning almost the full width
         for (const y of lineYs) {
-          svg += `<line x1="20" y1="${y}" x2="${width - 20}" y2="${y}" stroke="#8B8175" stroke-width="2.1" stroke-linecap="round" />`;
+          svg += `<line x1="16" y1="${y}" x2="${cfg.width - 16}" y2="${y}" stroke="#8B8175" stroke-width="${singleMode ? 2.1 : 2.8}" stroke-linecap="round" />`;
         }
 
         // Treble Clef unicode glyph (with nice serif fallback)
-        svg += `<text x="30" y="130" font-size="110" fill="#2A2620" font-family="Georgia, 'Times New Roman', serif" opacity="0.9">𝄞</text>`;
+        svg += `<text x="${cfg.clefX}" y="${cfg.clefY}" font-size="${cfg.clefSize}" fill="#2A2620" font-family="Georgia, 'Times New Roman', serif" opacity="0.9">𝄞</text>`;
 
         // Render notes
         windowNotes.forEach((item, i) => {
@@ -2567,7 +2787,7 @@
           const meta = NOTE_BY_NAME[item.note];
           if (!meta) return;
 
-          const x = singleMode ? width / 2 + 26 : leftPad + i * spacing + spacing * 0.5;
+          const x = singleMode ? cfg.width / 2 + 26 : cfg.leftPad + i * spacing + spacing * 0.5;
           const y = stepToY(meta.staffStep);
           const isCurrent = singleMode || globalIdx === activeIdx;
           const isDone = !singleMode && globalIdx < activeIdx;
@@ -2577,53 +2797,58 @@
           const isHollow = item.beats >= 2;
           const hasStem = item.beats < 4;
 
-          // Ledger line for Middle C (C4 / C#4)
-          if (meta.staffStep <= 0) {
-            svg += `<line x1="${x - 20}" y1="150" x2="${x + 20}" y2="150" stroke="${strokeCol}" stroke-width="2.4" stroke-linecap="round" />`;
+          // Ledger lines below/above the staff (even steps: C4=0, A3=-2, F3=-4, A5=12...)
+          for (let ls = 0; ls >= meta.staffStep && ls >= -6; ls -= 2) {
+            if (meta.staffStep <= ls) {
+              const ly = stepToY(ls);
+              svg += `<line x1="${x - cfg.ledgerHalf}" y1="${ly}" x2="${x + cfg.ledgerHalf}" y2="${ly}" stroke="${strokeCol}" stroke-width="${singleMode ? 2.4 : 3.4}" stroke-linecap="round" />`;
+            }
+          }
+          for (let ls = 12; ls <= meta.staffStep; ls += 2) {
+            const ly = stepToY(ls);
+            svg += `<line x1="${x - cfg.ledgerHalf}" y1="${ly}" x2="${x + cfg.ledgerHalf}" y2="${ly}" stroke="${strokeCol}" stroke-width="${singleMode ? 2.4 : 3.4}" stroke-linecap="round" />`;
           }
 
           // Accidental sharp/flat
           if (meta.accidental) {
-            svg += `<text x="${x - 25}" y="${y + 7}" font-size="22" font-weight="800" fill="${fillCol}" text-anchor="middle">${meta.accidental}</text>`;
+            svg += `<text x="${x - cfg.accOff}" y="${y + cfg.accSize * 0.32}" font-size="${cfg.accSize}" font-weight="800" fill="${fillCol}" text-anchor="middle">${meta.accidental}</text>`;
           }
 
           // Glow ring on current note
           if (isCurrent) {
-            svg += `<ellipse cx="${x}" cy="${y}" rx="18" ry="13" fill="rgba(255, 107, 74, 0.18)" />`;
+            svg += `<ellipse cx="${x}" cy="${y}" rx="${cfg.headRx + 10}" ry="${cfg.headRy + 7}" fill="rgba(255, 107, 74, 0.18)" />`;
           }
 
           // Notehead
-          svg += `<ellipse cx="${x}" cy="${y}" rx="${isHollow ? 12 : 11.5}" ry="${isHollow ? 9 : 8.5}" transform="rotate(-14 ${x} ${y})" fill="${isHollow ? '#FFFFFF' : fillCol}" stroke="${strokeCol}" stroke-width="${isHollow ? 3.4 : 2.2}" />`;
+          svg += `<ellipse cx="${x}" cy="${y}" rx="${isHollow ? cfg.headRx + 0.5 : cfg.headRx}" ry="${isHollow ? cfg.headRy + 0.5 : cfg.headRy}" transform="rotate(-14 ${x} ${y})" fill="${isHollow ? '#FFFFFF' : fillCol}" stroke="${strokeCol}" stroke-width="${isHollow ? 4.2 : 2.6}" />`;
 
           // Stem
           if (hasStem) {
             const stemUp = meta.staffStep < 4;
-            const sx = stemUp ? x + 10.5 : x - 10.5;
-            const sy2 = stemUp ? y - 44 : y + 44;
-            svg += `<line x1="${sx}" y1="${y}" x2="${sx}" y2="${sy2}" stroke="${strokeCol}" stroke-width="2.8" stroke-linecap="round" />`;
+            const sx = stemUp ? x + cfg.stemOff : x - cfg.stemOff;
+            const sy2 = stemUp ? y - cfg.stemLen : y + cfg.stemLen;
+            svg += `<line x1="${sx}" y1="${y}" x2="${sx}" y2="${sy2}" stroke="${strokeCol}" stroke-width="${singleMode ? 2.8 : 4}" stroke-linecap="round" />`;
           }
 
-          // Beat dot hint for whole/half notes
-          if (item.beats === 4) {
-            svg += `<text x="${x}" y="42" font-size="12" font-weight="800" fill="${fillCol}" text-anchor="middle">4拍</text>`;
-          } else if (item.beats === 2) {
-            svg += `<text x="${x}" y="42" font-size="12" font-weight="800" fill="${fillCol}" text-anchor="middle">2拍</text>`;
-          }
-
-          // Checkmark on done notes
-          if (isDone) {
-            svg += `<text x="${x}" y="42" font-size="14" font-weight="900" fill="#10B981" text-anchor="middle">✓</text>`;
-          }
-
-          // Labels below staff
           if (!singleMode) {
+            // Finger number above the staff (Simply Piano style)
+            if (item.finger) {
+              svg += `<text x="${x}" y="58" font-size="27" font-weight="900" fill="${isCurrent ? '#C2410C' : (isDone ? '#059669' : '#475569')}" text-anchor="middle">${item.finger}</text>`;
+            }
+            // Beat dot hint / checkmark above the finger number
+            if (item.beats === 4 || item.beats === 2) {
+              svg += `<text x="${x}" y="30" font-size="16" font-weight="800" fill="${fillCol}" text-anchor="middle">${item.beats}拍</text>`;
+            } else if (isDone) {
+              svg += `<text x="${x}" y="30" font-size="19" font-weight="900" fill="#10B981" text-anchor="middle">✓</text>`;
+            }
+            // Labels below staff
             if (appState.settings.showSolfege) {
-              svg += `<text x="${x}" y="172" font-size="${isCurrent ? 16 : 13.5}" font-weight="800" fill="${isCurrent ? '#C2410C' : (isDone ? '#059669' : '#334155')}" text-anchor="middle">${meta.solfege}</text>`;
+              svg += `<text x="${x}" y="254" font-size="${isCurrent ? 22 : 19}" font-weight="800" fill="${isCurrent ? '#C2410C' : (isDone ? '#059669' : '#334155')}" text-anchor="middle">${meta.solfege}</text>`;
             }
             if (appState.settings.showJianpu) {
-              svg += `<text x="${x}" y="191" font-size="13" font-weight="700" fill="${isCurrent ? '#EB5E3C' : '#64748B'}" text-anchor="middle">${meta.jianpu}</text>`;
+              svg += `<text x="${x}" y="282" font-size="17" font-weight="700" fill="${isCurrent ? '#EB5E3C' : '#64748B'}" text-anchor="middle">${meta.jianpu}</text>`;
             } else if (item.lyric) {
-              svg += `<text x="${x}" y="191" font-size="12.5" font-weight="700" fill="#64748B" text-anchor="middle">${item.lyric}</text>`;
+              svg += `<text x="${x}" y="282" font-size="16" font-weight="700" fill="#64748B" text-anchor="middle">${item.lyric}</text>`;
             }
           }
         });
@@ -2638,7 +2863,7 @@
         let whiteHtml = `<div class="white-keys">`;
         WHITE_KEYS.forEach(k => {
           whiteHtml += `
-            <button type="button" class="piano-key white ${k.middleC ? 'middle-c' : ''}" data-note="${k.note}" data-scope="${scope}" aria-label="${k.solfege} ${k.note}">
+            <button type="button" class="piano-key white ${k.middleC ? 'middle-c' : ''} ${k.extra ? 'extra' : ''}" data-note="${k.note}" data-scope="${scope}" aria-label="${k.solfege} ${k.note}">
               <span class="key-color-bar" style="background:${k.color};"></span>
               <span class="key-solfege">${k.solfege}</span>
               <span class="key-note">${k.note}</span>
@@ -2703,6 +2928,91 @@
         setTimeout(() => el.classList.remove(cls), ms);
       }
 
+      /* ================= ANIMAL REWARDS ================= */
+      function totalStarCount() {
+        return LEVELS.reduce((sum, lv) => sum + (appState.stars[lv.id] || 0), 0);
+      }
+      // One animal choice per full 10 stars; already-earned stars count too,
+      // so 30 stars with no star-animals yet = 3 choices waiting.
+      function pendingStarPicks() {
+        const fromStars = appState.animals.filter(a => a.source === "星星").length;
+        return Math.max(0, Math.floor(totalStarCount() / 10) - fromStars);
+      }
+      function pendingAnimalPicks() {
+        return pendingStarPicks() + appState.animalRewards.length;
+      }
+      // Next reward to choose: star picks first (normal pool), then quiz queue.
+      function nextAnimalReward() {
+        if (pendingStarPicks() > 0) return { pool: "normal", source: "星星", fromStars: true };
+        if (appState.animalRewards.length > 0) return { ...appState.animalRewards[0], fromStars: false };
+        return null;
+      }
+      function renderAnimals() {
+        const total = totalStarCount();
+        const picks = pendingAnimalPicks();
+        const box = $("#animal-collection");
+        if (appState.animals.length === 0) {
+          box.innerHTML = `<div class="animal-slot" aria-label="還沒有小動物">🥚</div>`;
+        } else {
+          box.innerHTML = appState.animals.map(entry => {
+            const a = ANIMAL_BY_ID[entry.id];
+            return `<div class="animal-slot filled" title="${a.name}（來源：${entry.source}）"><span>${a.emoji}</span><span class="animal-name">${a.name}</span><span class="animal-name" style="color:#B45309;">${entry.source}</span></div>`;
+          }).join("");
+        }
+        const toNext = 10 - (total % 10);
+        $("#animal-progress").textContent = picks > 0
+          ? `已收集 ${appState.animals.length} 隻 · 有 ${picks} 次選擇機會！`
+          : (total >= LEVELS.length * 3
+              ? `已收集 ${appState.animals.length} 隻 · 星星全部集滿啦！`
+              : `已收集 ${appState.animals.length} 隻 · 再集 ${toNext} 顆星星，或五線譜自由測驗拿高分，就可以選小動物`);
+        $("#btn-choose-animal").style.display = picks > 0 ? "inline-flex" : "none";
+      }
+      function openAnimalPicker(celebrate = false) {
+        const reward = nextAnimalReward();
+        if (!reward) return;
+        const poolLabel = reward.pool === "rare" ? "滿分限定" : (reward.pool === "special" ? "特別" : "普通");
+        $("#animal-modal-title").textContent = celebrate
+          ? (reward.pool === "rare" ? "🌈 滿分限定動物！" : "🎉 太棒了！")
+          : `🎁 選一隻${poolLabel}小動物`;
+        $("#animal-modal-desc").textContent =
+          `這次是「${reward.source}」的獎勵，選一隻${poolLabel}小動物，牠會住進你的小屋喔！` +
+          (pendingAnimalPicks() > 1 ? `（還有 ${pendingAnimalPicks()} 次選擇機會）` : "");
+        $("#btn-animal-later").textContent = "等一下再選";
+        const grid = $("#animal-grid");
+        grid.innerHTML = ANIMALS.filter(a => a.pool === reward.pool).map(a => {
+          const owned = appState.animals.filter(e => e.id === a.id).length;
+          return `<button type="button" class="animal-choice" data-animal="${a.id}">
+            <span class="animal-emoji">${a.emoji}</span>
+            <span>${a.name}</span>
+            ${a.pool === "rare" ? `<span class="animal-owned">滿分限定</span>` : ""}
+            ${owned ? `<span class="animal-owned">已有 ${owned} 隻</span>` : ""}
+          </button>`;
+        }).join("");
+        grid.querySelectorAll(".animal-choice").forEach(btn => {
+          btn.addEventListener("click", () => chooseAnimal(btn.dataset.animal));
+        });
+        openModal("modal-animals");
+      }
+      function chooseAnimal(id) {
+        const reward = nextAnimalReward();
+        const a = ANIMAL_BY_ID[id];
+        if (!reward || !a || a.pool !== reward.pool) return;
+        if (!reward.fromStars) appState.animalRewards.shift();
+        appState.animals.push({ id, source: reward.source });
+        saveState();
+        renderMap();
+        playCelebration();
+        if (pendingAnimalPicks() > 0) {
+          openAnimalPicker(false);
+          $("#animal-modal-title").textContent = `${a.emoji} ${a.name}住進小屋啦！再選一隻吧`;
+        } else {
+          $("#animal-modal-title").textContent = `${a.emoji} ${a.name}住進小屋啦！`;
+          $("#animal-modal-desc").textContent = "牠已經在學習地圖的小動物小屋裡等你囉！";
+          $("#animal-grid").innerHTML = `<div style="grid-column:1/-1; font-size:4.5rem; padding:8px 0;">${a.emoji}</div>`;
+          $("#btn-animal-later").textContent = "太棒了！";
+        }
+      }
+
       /* ================= LEARNING MAP RENDERING ================= */
       function renderMap() {
         let totalStars = 0;
@@ -2713,8 +3023,11 @@
           if (s > 0) completedLevels++;
         });
 
+        renderAnimals();
         $("#header-stars").textContent = totalStars;
         $("#stat-stars").textContent = totalStars;
+        $("#stat-stars-max").textContent = "/" + (LEVELS.length * 3);
+        $("#stat-levels-max").textContent = "/" + LEVELS.length;
         $("#stat-levels").textContent = completedLevels;
         $("#stat-highscore").textContent = appState.highScore;
 
@@ -2832,7 +3145,10 @@
         const acc = lv.notes.length / (lv.notes.length + mistakes);
         const earned = acc >= 0.9 ? 3 : (acc >= 0.72 ? 2 : 1);
         const prev = appState.stars[lv.id] || 0;
+        const starsBefore = totalStarCount();
         if (earned > prev) appState.stars[lv.id] = earned;
+        const starsAfter = totalStarCount();
+        const crossedAnimalMilestone = Math.floor(starsAfter / 10) > Math.floor(starsBefore / 10);
         saveState();
         renderMap();
         playCelebration();
@@ -2840,8 +3156,14 @@
         $("#complete-title").textContent = `${lv.title} 完成！`;
         $("#complete-stars").textContent = "⭐".repeat(earned) + "☆".repeat(3 - earned);
         $("#complete-summary").textContent = `正確率 ${Math.round(acc * 100)}%（失誤 ${mistakes} 次），獲得 ${earned} 顆星星！`;
+        if (crossedAnimalMilestone) {
+          $("#complete-summary").textContent += " 集滿 10 顆星星，可以選一隻小動物！";
+        }
         $("#btn-complete-next").style.display = lv.id < LEVELS.length ? "inline-flex" : "none";
         openModal("modal-complete");
+        if (crossedAnimalMilestone) {
+          setTimeout(() => openAnimalPicker(true), 800);
+        }
       }
 
       function stopDemo() {
@@ -2895,18 +3217,33 @@
       }
 
       /* ================= MINI GAMES LOGIC ================= */
-      const GAME_POOL = WHITE_KEYS.slice(0, 8); // C4..C5
+      const GAME_POOL = WHITE_KEYS.filter(k => k.midi >= 60 && k.midi <= 72); // C4..C5
 
       function startGame() {
         clearInterval(gameTimerId);
         gameRunning = true;
-        gameTimeLeft = 60;
         gameScore = 0;
         gameStreak = 0;
-        $("#game-timer").textContent = gameTimeLeft;
         $("#game-score").textContent = 0;
         $("#game-streak").textContent = 0;
         $("#btn-game-start").textContent = "重新開始";
+        if (gameMode === "sight") {
+          // 五線譜自由測驗: 10 questions, 100 points, animal rewards by score.
+          quizDone = 0;
+          quizWrongThis = false;
+          quizSettled = false;
+          $("#game-timer-label").textContent = "📝 第";
+          $("#game-timer").textContent = 1;
+          $("#game-timer-unit").textContent = "/ 10 題";
+          $("#game-best").textContent = appState.quizBest;
+          pickNextGameNote();
+          return;
+        }
+        gameTimeLeft = 60;
+        $("#game-timer-label").textContent = "⏱";
+        $("#game-timer").textContent = gameTimeLeft;
+        $("#game-timer-unit").textContent = "秒";
+        $("#game-best").textContent = appState.highScore;
         pickNextGameNote();
 
         gameTimerId = setInterval(() => {
@@ -2931,6 +3268,35 @@
         }, 1000);
       }
 
+      function finishQuiz() {
+        if (quizSettled) return; // one reward settlement per quiz session
+        quizSettled = true;
+        gameRunning = false;
+        const score = gameScore;
+        if (score > appState.quizBest) appState.quizBest = score;
+        $("#game-best").textContent = appState.quizBest;
+        // Score tiers: 60-79 normal, 80-99 special, 100 special + rare extra.
+        let rewardText = "再接再厲，60 分就可以選小動物喔！";
+        if (score >= 100) {
+          appState.animalRewards.push({ pool: "special", source: "測驗滿分" });
+          appState.animalRewards.push({ pool: "rare", source: "測驗滿分" });
+          rewardText = "滿分！可以選一隻特別小動物，再多一隻滿分限定動物！";
+        } else if (score >= 80) {
+          appState.animalRewards.push({ pool: "special", source: `測驗 ${score} 分` });
+          rewardText = "可以選一隻特別小動物！";
+        } else if (score >= 60) {
+          appState.animalRewards.push({ pool: "normal", source: `測驗 ${score} 分` });
+          rewardText = "可以選一隻普通小動物！";
+        }
+        saveState();
+        renderMap();
+        playCelebration();
+        $("#game-prompt").textContent = `測驗結束！得分 ${score} / 100 分。${rewardText}`;
+        $("#btn-game-start").textContent = "再測驗一次";
+        showToast(`五線譜自由測驗 ${score} 分 🎉`);
+        if (score >= 60) setTimeout(() => openAnimalPicker(true), 700);
+      }
+
       function pickNextGameNote() {
         const choices = GAME_POOL.filter(k => !gameTarget || k.note !== gameTarget.note);
         gameTarget = choices[Math.floor(Math.random() * choices.length)];
@@ -2938,7 +3304,8 @@
 
         if (gameMode === "sight") {
           $("#btn-game-replay-tone").style.display = "none";
-          $("#game-prompt").textContent = "看五線譜，彈出這個音！";
+          quizWrongThis = false;
+          $("#game-prompt").textContent = `第 ${quizDone + 1} / 10 題：看五線譜，彈出這個音！`;
           $("#game-staff-wrap").innerHTML = buildStaffSVG([{ note: gameTarget.note, beats: 1 }], 0, true);
         } else {
           $("#btn-game-replay-tone").style.display = "inline-flex";
@@ -2953,6 +3320,22 @@
         const played = NOTE_BY_MIDI[midi];
         if (midi === gameTarget.midi) {
           gameStreak++;
+          if (gameMode === "sight") {
+            const pts = quizWrongThis ? 5 : 10;
+            gameScore += pts;
+            quizDone++;
+            $("#game-score").textContent = gameScore;
+            $("#game-streak").textContent = gameStreak;
+            flashKey("#game-piano", gameTarget.note, "heard-correct", 320);
+            setFeedback("#game-feedback", `答對了！${gameTarget.solfege} +${pts} 分`, "correct");
+            if (quizDone >= 10) {
+              setTimeout(finishQuiz, 450);
+            } else {
+              $("#game-timer").textContent = quizDone + 1;
+              setTimeout(() => { if (gameRunning) pickNextGameNote(); }, 280);
+            }
+            return;
+          }
           const bonus = Math.min(20, gameStreak * 2);
           gameScore += 10 + bonus;
           $("#game-score").textContent = gameScore;
@@ -2962,6 +3345,7 @@
           setTimeout(() => { if (gameRunning) pickNextGameNote(); }, 280);
         } else if (played) {
           gameStreak = 0;
+          if (gameMode === "sight") quizWrongThis = true;
           $("#game-streak").textContent = 0;
           flashKey("#game-piano", played.note, "heard-wrong", 320);
           setFeedback("#game-feedback", `剛剛是 ${played.solfege}，再試一次！`, "wrong");
@@ -3255,7 +3639,7 @@
 
         if (view === "practice") renderPractice();
         if (view === "game" && !gameRunning) {
-          $("#game-best").textContent = appState.highScore;
+          $("#game-best").textContent = gameMode === "sight" ? appState.quizBest : appState.highScore;
           if (!$("#game-staff-wrap").innerHTML) {
             $("#game-staff-wrap").innerHTML = buildStaffSVG([{ note: "C4", beats: 1 }], 0, true);
           }
@@ -3338,9 +3722,12 @@
       $$(".modal-backdrop").forEach(m => m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("open"); }));
 
       $("#btn-reset-progress").addEventListener("click", () => {
-        if (!confirm("確定要清除所有星星與最高分紀錄嗎？")) return;
+        if (!confirm("確定要清除所有星星、小動物與最高分紀錄嗎？")) return;
         appState.stars = {};
+        appState.animals = [];
+        appState.animalRewards = [];
         appState.highScore = 0;
+        appState.quizBest = 0;
         saveState();
         renderMap();
         showToast("進度已清除，隨時可以重新冒險！");
@@ -3363,6 +3750,7 @@
         }
       });
 
+      $("#btn-choose-animal").addEventListener("click", () => openAnimalPicker(false));
       $("#btn-complete-retry").addEventListener("click", () => { closeModal("modal-complete"); openLevel(currentLevelId); });
       $("#btn-complete-map").addEventListener("click", () => { closeModal("modal-complete"); switchView("map"); });
       $("#btn-complete-next").addEventListener("click", () => { closeModal("modal-complete"); openLevel(Math.min(LEVELS.length, currentLevelId + 1)); });
@@ -3372,7 +3760,25 @@
         btn.addEventListener("click", () => {
           gameMode = btn.dataset.gamemode;
           $$("[data-gamemode]").forEach(b => b.classList.toggle("active", b === btn));
-          if (gameRunning) pickNextGameNote();
+          clearInterval(gameTimerId);
+          gameRunning = false;
+          gameScore = 0;
+          $("#game-score").textContent = 0;
+          $("#game-streak").textContent = 0;
+          $("#btn-game-start").textContent = "開始挑戰";
+          if (gameMode === "sight") {
+            $("#game-timer-label").textContent = "📝 第";
+            $("#game-timer").textContent = 0;
+            $("#game-timer-unit").textContent = "/ 10 題";
+            $("#game-best").textContent = appState.quizBest;
+            $("#game-prompt").textContent = "五線譜自由測驗：10 題共 100 分，60 分選普通小動物、80 分選特別小動物、滿分再多一隻滿分限定動物！";
+          } else {
+            $("#game-timer-label").textContent = "⏱";
+            $("#game-timer").textContent = 60;
+            $("#game-timer-unit").textContent = "秒";
+            $("#game-best").textContent = appState.highScore;
+            $("#game-prompt").textContent = "聽音小偵探：60 秒內彈出越多音越高分！";
+          }
         });
       });
       $("#btn-game-start").addEventListener("click", startGame);
