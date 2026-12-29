@@ -1821,8 +1821,8 @@
     .practice-shell.keys-off .staff-svg-wrap svg { max-height:min(56dvh,540px); }
     @media (max-width:900px){ .staff-body{flex-direction:column} .hand-guide{width:220px;margin:0 auto} }
     .animal-art { display:block; margin:0 auto; }
-    .animal-slot .animal-art { width:44px; height:44px; }
-    .animal-choice .animal-art { width:76px; height:76px; }
+    .animal-slot .animal-art { width:42px; height:54px; }
+    .animal-choice .animal-art { width:74px; height:92px; }
     .toast {
       position: fixed;
       bottom: calc(22px + var(--safe-bottom));
@@ -2315,52 +2315,72 @@
         { id: "crystal-deer", emoji: "🦌", name: "水晶小鹿", pool: "rare" },
       ];
       const ANIMAL_BY_ID = Object.fromEntries(ANIMALS.map(a => [a.id, a]));
-      // Original cute animal art (drawn in code, no copyrighted characters)
+      // Pikmin-style original sprout creatures: slender body, thin arms/legs,
+      // small oval head, thin stem on top ending in a leaf, bud or flower.
+      // Drawn in code; no official character images. data-art="sprout-creature-v2"
       const ANIMAL_ART = {
-        rabbit:{bg:"#FFE4EC",face:"#FFFFFF",ear:"long",earC:"#FFB7CE",cheek:"#FFD1DC"},
-        cat:{bg:"#FFF1D6",face:"#FFD9A0",ear:"pointy",earC:"#F4A259",cheek:"#FFC4A3"},
-        dog:{bg:"#E7F0FF",face:"#F2C894",ear:"floppy",earC:"#B07D4F",cheek:"#FFD1A3"},
-        panda:{bg:"#E8F7EE",face:"#FFFFFF",ear:"round",earC:"#334155",cheek:"#FFD1DC",panda:true},
-        penguin:{bg:"#E0F2FE",face:"#FFFFFF",ear:"none",earC:"#334155",cheek:"#FDBA74",penguin:true},
-        fox:{bg:"#FFEAD6",face:"#FFB26B",ear:"pointy",earC:"#E76F51",cheek:"#FFF1E0"},
-        koala:{bg:"#ECEFF4",face:"#CBD5E1",ear:"round",earC:"#94A3B8",cheek:"#FFD1DC"},
-        unicorn:{bg:"#F3E8FF",face:"#FFFFFF",ear:"pointy",earC:"#C084FC",cheek:"#FBCFE8",horn:true},
-        owl:{bg:"#FEF3C7",face:"#D6A05A",ear:"tuft",earC:"#92600F",cheek:"#FDE68A",owl:true},
-        flamingo:{bg:"#FFE4E6",face:"#FDA4AF",ear:"none",earC:"#F43F5E",cheek:"#FFF1F2",beak:true},
-        turtle:{bg:"#DCFCE7",face:"#A7E8B0",ear:"none",earC:"#16A34A",cheek:"#BBF7D0",shell:true},
-        "rainbow-dragon":{bg:"#E0E7FF",face:"#A5F3C5",ear:"horns",earC:"#F59E0B",cheek:"#FBCFE8",dragon:true},
-        "golden-cat":{bg:"#FEF9C3",face:"#FDE68A",ear:"pointy",earC:"#F59E0B",cheek:"#FDBA74",crown:true},
-        "crystal-deer":{bg:"#E0F2FE",face:"#F5D0B0",ear:"antlers",earC:"#38BDF8",cheek:"#FBCFE8"}
+        rabbit:{bg:"#FFF0F5",body:"#F78FB3",head:"#FFC2D4",accent:"#E75480",top:"leaf",feat:"longears"},
+        cat:{bg:"#FFF6E5",body:"#F59E0B",head:"#FDBA4C",accent:"#B45309",top:"bud",feat:"pointyears"},
+        dog:{bg:"#EFF6FF",body:"#B07D4F",head:"#D9A066",accent:"#7C4A21",top:"leaf",feat:"floppyears"},
+        panda:{bg:"#ECFDF5",body:"#334155",head:"#FFFFFF",accent:"#1E293B",top:"flower",petal:"#F9A8D4",feat:"panda"},
+        penguin:{bg:"#E0F2FE",body:"#2B4C7E",head:"#35598C",accent:"#F59E0B",top:"bud",feat:"penguin"},
+        fox:{bg:"#FFF1E6",body:"#F97316",head:"#FB923C",accent:"#C2410C",top:"leaf",feat:"fox"},
+        koala:{bg:"#F1F5F9",body:"#94A3B8",head:"#B6C2D2",accent:"#64748B",top:"bud",feat:"koala"},
+        unicorn:{bg:"#FAF0FF",body:"#C084FC",head:"#F3E8FF",accent:"#9333EA",top:"flower",petal:"#F472B6",feat:"unicorn"},
+        owl:{bg:"#FEF9E7",body:"#92600F",head:"#C68B3C",accent:"#713F12",top:"flower",petal:"#FDE68A",feat:"owl"},
+        flamingo:{bg:"#FFF0F3",body:"#F43F5E",head:"#FB7185",accent:"#BE123C",top:"flower",petal:"#FDA4AF",feat:"beak"},
+        turtle:{bg:"#E9FBEF",body:"#22A355",head:"#7ED492",accent:"#166534",top:"leaf",feat:"shell"},
+        "rainbow-dragon":{bg:"#EEF2FF",body:"#2FBF8F",head:"#7FE3C0",accent:"#0F766E",top:"flower",petal:"#A78BFA",feat:"dragon"},
+        "golden-cat":{bg:"#FFFBEB",body:"#EAB308",head:"#FDE047",accent:"#A16207",top:"flower",petal:"#FACC15",feat:"goldcat"},
+        "crystal-deer":{bg:"#EFF9FF",body:"#C98A5B",head:"#EBC39B",accent:"#38BDF8",top:"flower",petal:"#7DD3FC",feat:"deer"}
       };
       function animalArt(a) {
         const c = ANIMAL_ART[a.id] || ANIMAL_ART.cat;
-        let ears = "";
-        if (c.ear === "long") ears = `<ellipse cx="34" cy="18" rx="8" ry="17" fill="${c.face}" stroke="${c.earC}" stroke-width="3"/><ellipse cx="66" cy="18" rx="8" ry="17" fill="${c.face}" stroke="${c.earC}" stroke-width="3"/><ellipse cx="34" cy="20" rx="3.5" ry="10" fill="${c.earC}"/><ellipse cx="66" cy="20" rx="3.5" ry="10" fill="${c.earC}"/>`;
-        else if (c.ear === "pointy" || c.ear === "tuft") ears = `<path d="M24 34 L30 12 L46 26 Z" fill="${c.earC}"/><path d="M76 34 L70 12 L54 26 Z" fill="${c.earC}"/>`;
-        else if (c.ear === "round") ears = `<circle cx="24" cy="30" r="13" fill="${c.earC}"/><circle cx="76" cy="30" r="13" fill="${c.earC}"/>`;
-        else if (c.ear === "floppy") ears = `<ellipse cx="20" cy="52" rx="11" ry="20" fill="${c.earC}"/><ellipse cx="80" cy="52" rx="11" ry="20" fill="${c.earC}"/>`;
-        else if (c.ear === "horns") ears = `<path d="M28 30 L22 10 L40 22 Z" fill="${c.earC}"/><path d="M72 30 L78 10 L60 22 Z" fill="${c.earC}"/>`;
-        else if (c.ear === "antlers") ears = `<path d="M30 28 L20 8 M26 18 L14 14 M70 28 L80 8 M74 18 L86 14" stroke="${c.earC}" stroke-width="5" stroke-linecap="round" fill="none"/>`;
-        const extra =
-          (c.horn ? `<path d="M50 4 L58 26 L42 26 Z" fill="#F9A8D4" stroke="#EC4899" stroke-width="2"/>` : "") +
-          (c.crown ? `<path d="M34 22 L40 8 L50 18 L60 8 L66 22 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>` : "") +
-          (c.panda ? `<ellipse cx="36" cy="52" rx="9" ry="11" fill="#334155" transform="rotate(-18 36 52)"/><ellipse cx="64" cy="52" rx="9" ry="11" fill="#334155" transform="rotate(18 64 52)"/>` : "") +
-          (c.penguin ? `<path d="M18 92 a34 34 0 0 1 64 0 Z" fill="#334155" opacity=".16"/>` : "") +
-          (c.shell ? `<path d="M14 88 a38 30 0 0 1 72 0 Z" fill="#22C55E" opacity=".35"/>` : "") +
-          (c.dragon ? `<path d="M20 40 q-12-14-4-26 q10 8 12 18 Z M80 40 q12-14 4-26 q-10 8-12 18 Z" fill="#C084FC" opacity=".8"/>` : "");
-        const mouth = c.beak
-          ? `<path d="M42 64 L58 64 L50 76 Z" fill="#F97316"/>`
-          : c.owl
-            ? `<path d="M44 62 L56 62 L50 70 Z" fill="#F59E0B"/>`
-            : `<path d="M42 66 q8 7 16 0" stroke="#7C4A03" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-        return `<svg class="animal-art" viewBox="0 0 100 100" role="img" aria-label="${a.name}">
-          <rect x="2" y="2" width="96" height="96" rx="24" fill="${c.bg}"/>
-          ${ears}${extra}
-          <ellipse cx="50" cy="58" rx="31" ry="29" fill="${c.face}"/>
-          <circle cx="31" cy="66" r="6" fill="${c.cheek}"/><circle cx="69" cy="66" r="6" fill="${c.cheek}"/>
-          <circle cx="39" cy="54" r="4.2" fill="#1F2937"/><circle cx="61" cy="54" r="4.2" fill="#1F2937"/>
-          <circle cx="40.5" cy="52.5" r="1.4" fill="#fff"/><circle cx="62.5" cy="52.5" r="1.4" fill="#fff"/>
-          ${mouth}
+        const stemTop = c.top === "leaf"
+          ? `<path d="M40 12 q-14-9-20 1 q11 7 20-1 Z" fill="#3FA34D"/><path d="M40 12 q13-10 20-2 q-10 8-20 2 Z" fill="#57B25E"/>`
+          : c.top === "bud"
+            ? `<path d="M40 2 q7 7 0 13 q-7-6 0-13 Z" fill="#F472B6"/><path d="M33 8 q-5 4-1 8 q5-2 4-8 Z M47 8 q5 4 1 8 q-5-2-4-8 Z" fill="#3FA34D"/>`
+            : [0,72,144,216,288].map(deg => `<ellipse cx="40" cy="6" rx="4.6" ry="7" fill="${c.petal}" transform="rotate(${deg} 40 11)"/>`).join("") +
+              `<circle cx="40" cy="11" r="3.6" fill="#FDE047" stroke="#EAB308" stroke-width="1"/>`;
+        const feat = {
+          longears:`<path d="M31 34 q-7-16-3-24 q7 8 7 22 Z M49 34 q7-16 3-24 q-7 8-7 22 Z" fill="${c.head}" stroke="${c.accent}" stroke-width="1.6"/>`,
+          pointyears:`<path d="M30 32 L27 20 L38 27 Z M50 32 L53 20 L42 27 Z" fill="${c.accent}"/>`,
+          floppyears:`<path d="M29 32 q-8 3-6 16 q7 1 8-9 Z M51 32 q8 3 6 16 q-7 1-8-9 Z" fill="${c.accent}"/>`,
+          panda:`<circle cx="28" cy="30" r="6" fill="#1E293B"/><circle cx="52" cy="30" r="6" fill="#1E293B"/><ellipse cx="34" cy="40" rx="4" ry="5.4" fill="#1E293B" transform="rotate(-16 34 40)"/><ellipse cx="46" cy="40" rx="4" ry="5.4" fill="#1E293B" transform="rotate(16 46 40)"/>`,
+          penguin:`<ellipse cx="40" cy="68" rx="6.4" ry="11" fill="#FFFFFF"/>`,
+          fox:`<path d="M30 32 L26 18 L39 27 Z M50 32 L54 18 L41 27 Z" fill="${c.accent}"/><path d="M34 50 q6 6 12 0 q-2 7-6 7 q-4 0-6-7 Z" fill="#FFF7ED"/>`,
+          koala:`<circle cx="26" cy="36" r="7" fill="${c.accent}"/><circle cx="54" cy="36" r="7" fill="${c.accent}"/><circle cx="26" cy="36" r="3.6" fill="#E2E8F0"/><circle cx="54" cy="36" r="3.6" fill="#E2E8F0"/>`,
+          unicorn:`<path d="M30 32 L27 21 L37 28 Z M50 32 L53 21 L43 28 Z" fill="${c.accent}"/><path d="M46 26 l6-9 1 11 Z" fill="#F9A8D4" stroke="#EC4899" stroke-width="1.2"/>`,
+          owl:`<path d="M29 33 L25 21 L37 28 Z M51 33 L55 21 L43 28 Z" fill="${c.accent}"/><ellipse cx="40" cy="69" rx="6" ry="10" fill="#FDE9C8"/>`,
+          beak:`<path d="M35 47 q5-3 10 0 q-1 7-5 8 q-4-1-5-8 Z" fill="#FFF1F2" stroke="${c.accent}" stroke-width="1.2"/>`,
+          shell:`<ellipse cx="40" cy="66" rx="17" ry="15" fill="#2E7D46"/><path d="M27 58 q13-8 26 0 M26 70 q14 7 28 0" stroke="#BBF7D0" stroke-width="2" fill="none"/>`,
+          dragon:`<path d="M31 58 q-16-4-18-18 q12 1 17 10 Z M49 58 q16-4 18-18 q-12 1-17 10 Z" fill="#C084FC" opacity=".9"/><path d="M31 31 l-4-10 9 5 Z M49 31 l4-10-9 5 Z" fill="#F59E0B"/>`,
+          goldcat:`<path d="M30 32 L27 20 L38 27 Z M50 32 L53 20 L42 27 Z" fill="${c.accent}"/><path d="M33 27 l3-7 4 5 4-5 3 7 Z" fill="#FDE047" stroke="#CA8A04" stroke-width="1.2"/>`,
+          deer:`<path d="M32 30 q-8-8-7-17 M28 20 l-7-3 M48 30 q8-8 7-17 M52 20 l7-3" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round" fill="none"/>`
+        }[c.feat] || "";
+        const nose = c.feat === "koala"
+          ? `<ellipse cx="40" cy="46" rx="3.4" ry="4.6" fill="#475569"/>`
+          : (c.feat === "penguin" || c.feat === "owl" || c.feat === "beak")
+            ? `<path d="M36 46 L44 46 L40 52 Z" fill="#F97316"/>`
+            : `<path d="M40 45 q1 4-2 6 q3 2 6 0" stroke="${c.accent}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+        return `<svg class="animal-art" data-art="sprout-creature-v2" viewBox="0 0 80 100" role="img" aria-label="${a.name}">
+          <rect x="2" y="2" width="76" height="96" rx="18" fill="${c.bg}"/>
+          ${c.feat === "shell" || c.feat === "dragon" ? feat : ""}
+          <path d="M36 78 L33 92 M44 78 L47 92" stroke="${c.body}" stroke-width="4.4" stroke-linecap="round"/>
+          <ellipse cx="31" cy="94" rx="6" ry="3" fill="${c.accent}"/><ellipse cx="49" cy="94" rx="6" ry="3" fill="${c.accent}"/>
+          <path d="M34 60 q-12 2-15 12 M46 60 q12 2 15 12" stroke="${c.body}" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <circle cx="18" cy="74" r="3.4" fill="${c.head}"/><circle cx="62" cy="74" r="3.4" fill="${c.head}"/>
+          <path d="M34 52 q6-3 12 0 l2.4 26 q-8.4 4-16.8 0 Z" fill="${c.body}"/>
+          ${c.feat === "penguin" || c.feat === "owl" ? feat : ""}
+          ${c.feat !== "shell" && c.feat !== "dragon" && c.feat !== "penguin" && c.feat !== "owl" ? feat : ""}
+          <ellipse cx="40" cy="41" rx="12.5" ry="14" fill="${c.head}"/>
+          ${c.feat === "panda" ? feat : ""}
+          <path d="M40 28 q1-9 0-16" stroke="#3FA34D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          ${stemTop}
+          <ellipse cx="35" cy="40" rx="3.1" ry="4.6" fill="#FFFFFF"/><ellipse cx="45" cy="40" rx="3.1" ry="4.6" fill="#FFFFFF"/>
+          <circle cx="35" cy="41" r="1.9" fill="#1F2937"/><circle cx="45" cy="41" r="1.9" fill="#1F2937"/>
+          <circle cx="30" cy="48" r="2.6" fill="#F9A8D4" opacity=".75"/><circle cx="50" cy="48" r="2.6" fill="#F9A8D4" opacity=".75"/>
+          ${nose}
         </svg>`;
       }
 
