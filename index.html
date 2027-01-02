@@ -1134,7 +1134,7 @@
       border: 1.5px solid var(--border);
       border-radius: 24px;
       box-shadow: var(--shadow-md);
-      padding: 10px 12px 12px;
+      padding: 6px 8px 8px;
     }
 
     .keyboard-legend {
@@ -1143,8 +1143,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 6px;
-      font-size: 0.8rem;
+      margin-bottom: 3px;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--text-muted);
     }
@@ -1172,7 +1172,7 @@
     .piano-wrap {
       width: 100%;
       position: relative;
-      height: clamp(104px, 15dvh, 138px);
+      height: clamp(82px, 11.5dvh, 104px);
       user-select: none;
       -webkit-user-select: none;
       touch-action: manipulation;
@@ -1181,7 +1181,7 @@
     .white-keys {
       display: grid;
       grid-template-columns: repeat(15, 1fr);
-      gap: 2px;
+      gap: 1px;
       height: 100%;
     }
 
@@ -1202,20 +1202,20 @@
     .piano-key.white.middle-c::before {
       content: "★";
       position: absolute;
-      bottom: 40px;
-      font-size: 0.8rem;
+      bottom: 30px;
+      font-size: 0.7rem;
       color: var(--coral);
     }
 
     .piano-key.white .key-solfege {
-      font-size: 0.92rem;
+      font-size: 0.78rem;
       font-weight: 900;
       color: #1F2937;
       line-height: 1.1;
     }
 
     .piano-key.white .key-note {
-      font-size: 0.62rem;
+      font-size: 0.54rem;
       font-weight: 700;
       color: #7D8796;
       margin-top: 2px;
@@ -1276,7 +1276,7 @@
     .piano-key.black {
       position: absolute;
       top: 0;
-      width: 3.7%;
+      width: 3.2%;
       height: 100%;
       transform: translateX(-50%);
       background: linear-gradient(180deg, #334155 0%, #1E293B 75%, #0F172A 100%);
@@ -1322,11 +1322,11 @@
 
     .finger-bubble {
       position: absolute;
-      bottom: 42px;
+      bottom: 30px;
       left: 50%;
       transform: translateX(-50%);
-      min-width: 30px;
-      height: 30px;
+      min-width: 26px;
+      height: 26px;
       padding: 0 8px;
       border-radius: var(--radius-pill);
       background: var(--coral);
@@ -1432,20 +1432,20 @@
         display: block;
       }
       .keyboard-card {
-        padding: 8px 12px 10px;
+        padding: 5px 8px 6px;
       }
       .keyboard-legend {
         margin-bottom: 5px;
         font-size: 0.78rem;
       }
       .piano-wrap {
-        height: 112px;
+        height: 88px;
       }
       .piano-key.white.middle-c::before {
-        bottom: 38px;
+        bottom: 28px;
       }
       .finger-bubble {
-        bottom: 40px;
+        bottom: 28px;
       }
     }
 
@@ -1818,6 +1818,7 @@
     @keyframes fingerPulse { 0%{box-shadow:0 0 0 0 rgba(255,98,61,.55)} 100%{box-shadow:0 0 0 16px rgba(255,98,61,0)} }
     .hand-guide-label { text-align:center; font-weight:900; color:#C2410C; font-size:.92rem; }
     .practice-shell.keys-off #practice-keyboard-card { display:none; }
+    #practice-keyboard-card { margin-top:auto; }
     .practice-shell.keys-off .staff-svg-wrap svg { max-height:min(56dvh,540px); }
     @media (max-width:900px){ .staff-body{flex-direction:column} .hand-guide{width:220px;margin:0 auto} }
     .animal-art { display:block; margin:0 auto; }
@@ -2190,7 +2191,7 @@
       <div class="setting-row">
         <div class="setting-label">
           <strong>麥克風收音靈敏度</strong>
-          <span id="sens-desc">超靈敏（輕輕彈也聽得到）</span>
+          <span id="sens-desc">超強收音（輕輕彈也聽得到）</span>
         </div>
         <input type="range" id="range-sensitivity" min="1" max="5" step="1" value="5" style="width:130px; accent-color:var(--coral);" />
       </div>
@@ -2198,9 +2199,9 @@
       <div class="setting-row">
         <div class="setting-label">
           <strong>麥克風增益</strong>
-          <span id="gain-desc">7.0 倍（正常彈奏收不到時調高，環境吵雜誤判時調低）</span>
+          <span id="gain-desc">10.0 倍・超強收音版（大聲不失真、小聲也聽得到；吵雜誤判時調低）</span>
         </div>
-        <input type="range" id="range-mic-gain" min="1" max="10" step="0.5" value="7" style="width:130px; accent-color:var(--coral);" />
+        <input type="range" id="range-mic-gain" min="1" max="16" step="0.5" value="10" style="width:130px; accent-color:var(--coral);" />
       </div>
     </div>
   </div>
@@ -2728,40 +2729,80 @@
           id: 16,
           category: "basic",
           badge: "第 16 關・基礎",
-          title: "小叮噹（哆啦A夢）主題曲（簡化版）",
-          desc: "難度 ★★☆☆☆・簡單單手版，熟悉的旋律",
+          title: "小叮噹（哆啦A夢）主題曲（主旋律完整版）",
+          desc: "難度 ★★☆☆☆・右手單音，主歌＋副歌完整樂句",
           color: "linear-gradient(135deg, #60A5FA, #2563EB)",
+          icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="14" r="4"></circle><circle cx="12" cy="10" r="1" fill="currentColor"></circle></svg>`,
           notes: [
-            n("C4",1,1,"心"), n("E4",1,3,"中"), n("G4",1,5,"有"), n("E4",1,3,"許"), n("A4",1,5,"多"), n("G4",2,5,"願"), n("E4",2,3,"望"),
-            n("F4",1,4,"能"), n("E4",1,3,"夠"), n("D4",1,2,"實"), n("E4",1,3,"現"), n("D4",2,2,"有"), n("C4",2,1,"多"),
-            n("D4",1,2,"棒"), n("E4",1,3,"哆"), n("F4",1,4,"啦"), n("E4",1,3,"A"), n("D4",1,2,"夢"), n("E4",2,3,"來"), n("C4",4,1,"啦！")
+            n("C4",1,1,"心"), n("F4",1,4,"中"), n("F4",1,4,"有"), n("A4",1,5,"許"), n("D5",2,5,"多"), n("A4",1,5,"願"),
+            n("C5",2,5,"望"), n("C5",1,5,"能"), n("D5",1,5,"夠"), n("C5",1,5,"實"), n("A4",1,5,"現"), n("Bb4",1,4,"有"),
+            n("A4",1,5,"多"), n("G4",2,5,"棒"), n("D4",1,2,"哆"), n("G4",1,5,"啦"), n("G4",1,5,"A"), n("Bb4",1,4,"夢"),
+            n("E5",1,5,"幫"), n("E5",1,5,"我"), n("D5",1,5,"實"), n("C5",1,5,"現"), n("Bb4",1,4,"夢"), n("Bb4",1,4,"想"),
+            n("A4",1,5,"真"), n("D4",1,2,"開"), n("F4",1,4,"心"), n("F4",1,4,"真"), n("G4",2,5,"棒"), n("C4",1,1,"這"),
+            n("F4",1,4,"樣"), n("F4",1,4,"的"), n("A4",1,5,"事"), n("D5",2,5,"真"), n("A4",1,5,"好"), n("C5",2,5,"呀"),
+            n("C5",1,5,"能"), n("D5",1,5,"夠"), n("C5",1,5,"實"), n("A4",1,5,"現"), n("Bb4",1,4,"就"), n("A4",1,5,"好"),
+            n("G4",2,5,"了"), n("D4",1,2,"那"), n("G4",1,5,"樣"), n("G4",1,5,"的"), n("Bb4",1,4,"夢"), n("E5",1,5,"這"),
+            n("E5",1,5,"樣"), n("D5",1,5,"的"), n("C5",1,5,"夢"), n("Bb4",1,4,"好"), n("Bb4",1,4,"多"), n("A4",1,5,"好"),
+            n("G4",1,5,"多"), n("E4",1,3,"都"), n("G4",1,5,"在"), n("F4",2,4,"心"), n("F4",2,4,"裡"), n("D5",1,5,"啊"),
+            n("D5",1,5,"啊"), n("C5",1,5,"啊"), n("Bb4",1,4,"最"), n("C5",1,5,"喜"), n("D5",1,5,"歡"), n("C5",1,5,"哆"),
+            n("G4",1,5,"啦"), n("A4",1,5,"A"), n("Bb4",1,4,"夢"), n("G4",1,5,"啦"), n("C5",2,5,"啦"), n("D5",1,5,"啊"),
+            n("C5",1,5,"啊"), n("Bb4",2,4,"啊"), n("G4",1,5,"最"), n("E5",1,5,"喜"), n("D5",1,5,"歡"), n("C5",1,5,"哆"),
+            n("D5",1,5,"啦"), n("C5",1,5,"A"), n("Bb4",2,4,"夢"), n("C5",1,5,"哆"), n("D5",1,5,"啦"), n("A4",1,5,"A"),
+            n("G4",2,5,"夢"), n("F4",4,4,"！")
           ]
         },
         {
           id: 17,
           category: "basic",
           badge: "第 17 關・基礎",
-          title: "蠟筆小新主題曲（簡化版）",
-          desc: "難度 ★★☆☆☆・簡單單手版，活潑跳躍",
+          title: "蠟筆小新主題曲（主旋律完整版）",
+          desc: "難度 ★★☆☆☆・右手單音，慌慌慌完整樂句",
           color: "linear-gradient(135deg, #FBBF24, #F97316)",
+          icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4L8 20l-5 1 1-5z"></path><path d="M14 6l4 4"></path></svg>`,
           notes: [
-            n("E4",1,3,"小"), n("G4",1,5,"新"), n("G4",1,5,"來"), n("A4",1,5,"了"), n("G4",1,5,"大"), n("E4",1,3,"家"), n("D4",2,2,"好"),
-            n("E4",1,3,"動"), n("G4",1,5,"感"), n("A4",1,5,"超"), n("B4",1,5,"人"), n("A4",1,5,"來"), n("G4",2,5,"幫"), n("E4",2,3,"忙"),
-            n("F4",1,4,"哈哈"), n("E4",1,3,"大"), n("D4",1,2,"笑"), n("E4",1,3,"一"), n("D4",1,2,"起"), n("C4",2,1,"玩"), n("C4",4,1,"耍！")
+            n("G4",1,5,"慌"), n("G4",1,5,"慌"), n("E4",1,3,"慌"), n("G4",1,5,"慌"), n("G4",1,5,"慌"), n("E4",1,3,"慌"),
+            n("G4",1,5,"慌"), n("G4",1,5,"慌"), n("E4",1,3,"慌"), n("G4",1,5,"大"), n("A4",1,5,"家"), n("G4",1,5,"都"),
+            n("E4",1,3,"慌"), n("D4",1,2,"慌"), n("E4",2,3,"張"), n("D4",2,2,"張"), n("E4",1,3,"我"), n("G4",1,5,"很"),
+            n("A4",1,5,"厲"), n("G4",1,5,"害"), n("E4",1,3,"天"), n("D4",1,2,"才"), n("E4",1,3,"的"), n("G4",1,5,"小"),
+            n("A4",1,5,"新"), n("B4",1,5,"來"), n("A4",2,5,"了"), n("G4",1,5,"喔"), n("G4",1,5,"喔"), n("G4",1,5,"喔"),
+            n("G4",2,5,"喔"), n("G4",1,5,"有"), n("G4",1,5,"力"), n("E4",1,3,"量"), n("G4",1,5,"有"), n("G4",1,5,"力"),
+            n("E4",1,3,"量"), n("G4",1,5,"有"), n("G4",1,5,"力"), n("E4",1,3,"量"), n("A4",1,5,"全"), n("B4",1,5,"開"),
+            n("A4",1,5,"媽"), n("G4",1,5,"媽"), n("E4",1,3,"看"), n("D4",2,2,"我"), n("E4",1,3,"今"), n("G4",1,5,"天"),
+            n("A4",1,5,"也"), n("G4",1,5,"元"), n("E4",1,3,"氣"), n("D4",1,2,"滿"), n("E4",1,3,"滿"), n("D4",1,2,"小"),
+            n("C4",2,1,"新"), n("D4",2,2,"來"), n("E4",4,3,"啦！"), n("E4",1,3,"跟"), n("G4",1,5,"我"), n("A4",1,5,"一"),
+            n("B4",1,5,"起"), n("A4",1,5,"玩"), n("G4",1,5,"就"), n("E4",1,3,"交"), n("D4",1,2,"給"), n("E4",2,3,"我"),
+            n("D4",2,2,"吧"), n("E4",1,3,"三"), n("G4",1,5,"也"), n("A4",1,5,"好"), n("B4",1,5,"四"), n("A4",1,5,"也"),
+            n("G4",1,5,"好"), n("A4",1,5,"衝"), n("B4",1,5,"衝"), n("C5",2,5,"衝"), n("B4",1,5,"來"), n("A4",2,5,"吧"),
+            n("A4",1,5,"來"), n("B4",1,5,"吧"), n("A4",1,5,"寶"), n("B4",1,5,"貝"), n("A4",1,5,"來"), n("B4",1,5,"吧"),
+            n("A4",1,5,"寶"), n("B4",1,5,"貝"), n("A4",1,5,"洋"), n("G4",1,5,"蔥"), n("E4",1,3,"也"), n("D4",1,2,"敢"),
+            n("E4",2,3,"吃"), n("D4",1,2,"這"), n("E4",1,3,"樣"), n("G4",1,5,"看"), n("A4",1,5,"著"), n("B4",1,5,"我"),
+            n("A4",1,5,"會"), n("G4",1,5,"害"), n("E4",1,3,"羞"), n("D4",2,2,"啦"), n("E4",1,3,"大"), n("G4",1,5,"象"),
+            n("E4",1,3,"大"), n("G4",1,5,"象"), n("A4",1,5,"我"), n("B4",1,5,"是"), n("A4",1,5,"人"), n("G4",1,5,"氣"),
+            n("E4",1,3,"王"), n("D4",1,2,"小"), n("C4",4,1,"新！")
           ]
         },
         {
           id: 18,
           category: "song",
           badge: "第 18 關・進階",
-          title: "超級瑪利歐主題旋律（簡化版）",
-          desc: "難度 ★★★☆☆・進階單手版，跳躍的旋律",
+          title: "超級瑪利歐主題旋律（主旋律完整版）",
+          desc: "難度 ★★★☆☆・右手單音，原曲主旋律完整樂句",
           color: "linear-gradient(135deg, #EF4444, #B91C1C)",
+          icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10a8 8 0 0 1 16 0v10"></path><path d="M2 20h20"></path><circle cx="12" cy="9" r="2"></circle></svg>`,
           notes: [
-            n("E5",1,5,"登"), n("E5",1,5,"登"), n("E5",2,5,"登"), n("C5",1,3,"登"), n("E5",2,5,"登"), n("G4",2,5,"登～"),
-            n("G4",2,5,"低"), n("C5",1,3,"登"), n("G4",1,5,"登"), n("E4",1,3,"登"), n("A4",1,5,"登"), n("B4",1,5,"登"),
-            n("Bb4",1,4,"登"), n("A4",2,5,"登"), n("G4",1,5,"登"), n("E4",1,3,"登"), n("G4",1,5,"登"), n("A4",2,5,"登"),
-            n("F4",1,4,"登"), n("G4",1,5,"登"), n("E4",1,3,"登"), n("C4",1,1,"登"), n("D4",1,2,"登"), n("B4",2,5,"登"), n("C5",4,3,"完！")
+            n("E4",1,3,"登"), n("E4",1,3,"登"), n("E4",1,3,"登"), n("C4",1,1,"登"), n("E4",2,3,"登"), n("G4",2,5,"登"),
+            n("G3",2,1,"低"), n("C4",2,1,"登"), n("G3",1,1,"登"), n("E4",1,3,"登"), n("A4",1,5,"登"), n("B4",1,5,"登"),
+            n("Bb4",1,4,"登"), n("A4",2,5,"登"), n("G4",1,5,"登"), n("E4",1,3,"登"), n("G4",1,5,"登"), n("A4",1,5,"登"),
+            n("F4",1,4,"登"), n("G4",1,5,"登"), n("E4",1,3,"登"), n("C4",1,1,"登"), n("D4",1,2,"登"), n("B4",2,5,"登"),
+            n("C4",2,1,"登"), n("G3",1,1,"登"), n("E4",1,3,"登"), n("A4",1,5,"登"), n("B4",1,5,"登"), n("Bb4",1,4,"登"),
+            n("A4",2,5,"登"), n("G4",1,5,"登"), n("E4",1,3,"登"), n("G4",1,5,"登"), n("A4",1,5,"登"), n("F4",1,4,"登"),
+            n("G4",1,5,"登"), n("E4",1,3,"登"), n("C4",1,1,"登"), n("D4",1,2,"登"), n("B4",2,5,"登"), n("G4",1,5,"登"),
+            n("F#4",1,4,"登"), n("F4",1,4,"登"), n("D#5",1,4,"登"), n("E5",2,5,"登"), n("G#4",1,5,"登"), n("A4",1,5,"登"),
+            n("C5",1,5,"登"), n("A4",1,5,"登"), n("C5",1,5,"登"), n("D5",2,5,"登"), n("G4",1,5,"登"), n("F#4",1,4,"登"),
+            n("F4",1,4,"登"), n("D#5",1,4,"登"), n("E5",2,5,"登"), n("C5",1,5,"登"), n("C5",1,5,"登"), n("C5",2,5,"登"),
+            n("G4",1,5,"登"), n("F#4",1,4,"登"), n("F4",1,4,"登"), n("D#5",1,4,"登"), n("E5",2,5,"登"), n("G#4",1,5,"登"),
+            n("A4",1,5,"登"), n("C5",1,5,"登"), n("A4",1,5,"登"), n("C5",1,5,"登"), n("D5",2,5,"登"), n("D#5",1,4,"登"),
+            n("D5",1,5,"登"), n("C5",2,5,"登"), n("C4",4,1,"完！")
           ]
         }
       ];
@@ -2774,14 +2815,14 @@
         animalRewards: [], // pending quiz rewards [{pool, source}], settled once per quiz
         highScore: 0,
         quizBest: 0,
-        settingsVersion: 3,
+        settingsVersion: 4,
         settings: {
           standMode: false,
           showSolfege: true,
           showJianpu: true,
           assistMode: false, // false = 純收音模式 (default)
           sensitivity: 5,
-          micGain: 7.0,
+          micGain: 10.0,
           showKeyboard: true,
           showHand: true
         }
@@ -2795,14 +2836,14 @@
           const parsed = JSON.parse(raw);
           const settings = { ...defaultState.settings, ...(parsed.settings || {}) };
           settings.sensitivity = Math.min(5, Math.max(1, Math.round(Number(settings.sensitivity) || 5)));
-          settings.micGain = Math.min(10, Math.max(1, Number(settings.micGain) || 7.0));
-          // One-time boost for devices that saved older defaults: even the
-          // 4.5x / level-5 settings were still too quiet in real use, so
-          // move them to 7x gain with the lowered level-5 threshold once.
-          // Later manual adjustments are kept (settingsVersion stays 3).
-          if ((Number(parsed.settingsVersion) || 0) < 3) {
+          settings.micGain = Math.min(16, Math.max(1, Number(settings.micGain) || 10.0));
+          // One-time super-hearing boost: on 2027-01-02 even loud playing
+          // was missed at 7x / sensitivity 5, so move existing devices to
+          // sensitivity 5 with 10x virtual gain once. Later manual
+          // adjustments are kept (settingsVersion stays 4).
+          if ((Number(parsed.settingsVersion) || 0) < 4) {
             settings.sensitivity = 5;
-            settings.micGain = 7.0;
+            settings.micGain = 10.0;
           }
           return {
             stars: parsed.stars || {},
@@ -2817,7 +2858,7 @@
               : [],
             quizBest: Number(parsed.quizBest) || 0,
             highScore: Number(parsed.highScore) || 0,
-            settingsVersion: 3,
+            settingsVersion: 4,
             settings
           };
         } catch {
@@ -2864,18 +2905,23 @@
       let noiseFloor = 0;
       let calibratingUntil = 0;
       let calibrationSamples = [];
-      // Thresholds are post-gain RMS values, lowered again after real-iPad
-      // testing showed soft playing still missed. With the default 7x mic
-      // gain and sensitivity 5 (0.003, down from 0.005), the
-      // input-equivalent threshold is ~0.00043: about 2.6x more sensitive
-      // than the previous 4.5x / 0.005 default. The noise-calibration
-      // multiplier also drops 2.5 -> 2.0 so the calibrated floor does not
-      // cancel out the lower threshold, while still guarding against
-      // ambient-noise false triggers.
-      const SENS_MAP = { 1: 0.025, 2: 0.016, 3: 0.009, 4: 0.005, 5: 0.003 };
+      // Super-hearing model: the analyser now receives the RAW mic signal
+      // and micGain is virtual (threshold/meter only). Amplifying the
+      // waveform 7x before analysis could clip loud playing and break YIN,
+      // while gain never helped YIN itself (it is scale-invariant) -- it
+      // only lowered the RMS gate. SENS_MAP values are post-gain-equivalent
+      // RMS; the raw gate is base/gain (default 0.002/10 = 0.0002, about
+      // 2.2x lower than the old 0.003/7). The calibrated noise floor can
+      // raise the gate, but is capped at 3.5x the base gate so playing or
+      // talking during the 1s calibration cannot lock the piano out.
+      const SENS_MAP = { 1: 0.018, 2: 0.011, 3: 0.006, 4: 0.0035, 5: 0.002 };
+      function micGainValue() {
+        return Math.min(16, Math.max(1, Number(appState.settings.micGain) || 10.0));
+      }
       function effectiveThreshold() {
-        const base = SENS_MAP[appState.settings.sensitivity] || 0.003;
-        return Math.max(base, noiseFloor * 2.0);
+        const baseRaw = (SENS_MAP[appState.settings.sensitivity] || 0.002) / micGainValue();
+        const noiseGate = Math.min(noiseFloor * 1.8, baseRaw * 3.5);
+        return Math.max(baseRaw, noiseGate);
       }
       function rmsToDbPct(rms) {
         if (!(rms > 0)) return 0;
@@ -2889,6 +2935,7 @@
       let lastTriggeredMidi = null;
       let lastTriggerMs = 0;
       let rmsPrev = 0;
+      let rmsTroughSinceTrigger = Infinity;
       let midiAccess = null;
 
       /* ================= HELPERS ================= */
@@ -3761,6 +3808,11 @@
       /* ================= UNIFIED NOTE INPUT ================= */
       function handleIncomingNote(midi, freq, cents = 0) {
         const meta = NOTE_BY_MIDI[midi];
+        if (!meta && freq > 0) {
+          const pill = $("#heard-pill");
+          pill.textContent = `聽到音高：${Math.round(freq)} Hz`;
+          pill.classList.add("active");
+        }
         if (meta) {
           const pill = $("#heard-pill");
           pill.textContent = `聽到：${meta.solfege} (${meta.note})`;
@@ -3773,7 +3825,7 @@
         }
 
         const now = performance.now();
-        if (now - lastInputTime < 90) return;
+        if (now - lastInputTime < 70) return;
         lastInputTime = now;
 
         if (currentView === "practice") handlePracticeNote(midi);
@@ -3785,22 +3837,40 @@
       function detectPitchYIN(buf, sampleRate, rmsThreshold) {
         const size = buf.length;
         let rms = 0;
-        for (let i = 0; i < size; i++) rms += buf[i] * buf[i];
+        let mean = 0;
+        let peak = 0;
+        for (let i = 0; i < size; i++) {
+          rms += buf[i] * buf[i];
+          mean += buf[i];
+          const a = Math.abs(buf[i]);
+          if (a > peak) peak = a;
+        }
         rms = Math.sqrt(rms / size);
-        $("#mic-meter").style.width = `${rmsToDbPct(rms).toFixed(1)}%`;
+        mean /= size;
+        // Meter shows post-gain-equivalent level so it stays comparable
+        // with the threshold marker, even though analysis uses raw audio.
+        const gain = micGainValue();
+        const meterEl = $("#mic-meter");
+        if (meterEl) meterEl.style.width = `${rmsToDbPct(rms * gain).toFixed(1)}%`;
         const marker = $("#mic-meter-threshold");
-        if (marker && Number.isFinite(rmsThreshold)) marker.style.left = `${rmsToDbPct(rmsThreshold).toFixed(1)}%`;
+        if (marker && Number.isFinite(rmsThreshold)) marker.style.left = `${rmsToDbPct(rmsThreshold * gain).toFixed(1)}%`;
 
-        if (rms < rmsThreshold) return { freq: -1, rms };
+        if (rms < rmsThreshold) return { freq: -1, rms, clarity: 0 };
+
+        // Normalised, DC-removed copy for YIN: loud playing is scaled down
+        // instead of clipping, quiet playing keeps full float precision.
+        const norm = new Float32Array(size);
+        const scale = peak > 0 ? 0.8 / peak : 1;
+        for (let i = 0; i < size; i++) norm[i] = (buf[i] - mean) * scale;
 
         const half = Math.floor(size / 2);
-        const minTau = Math.max(10, Math.floor(sampleRate / 1100)); // ~1100Hz upper
-        const maxTau = Math.min(half - 1, Math.ceil(sampleRate / 180)); // ~180Hz lower
+        const minTau = Math.max(10, Math.floor(sampleRate / 1400)); // allow octave-up harmonics, folded below
+        const maxTau = Math.min(half - 1, Math.ceil(sampleRate / 160)); // ~160Hz lower, covers F3 174.6Hz
         const diff = new Float32Array(maxTau + 1);
         for (let tau = 1; tau <= maxTau; tau++) {
           let sum = 0;
           for (let i = 0; i < half; i++) {
-            const d = buf[i] - buf[i + tau];
+            const d = norm[i] - norm[i + tau];
             sum += d * d;
           }
           diff[tau] = sum;
@@ -3814,27 +3884,39 @@
           cmndf[tau] = runningSum > 0 ? (diff[tau] * tau) / runningSum : 1;
         }
 
-        const threshold = 0.18;
+        // Piano + room reverb rarely reaches the old strict 0.18, so accept
+        // the first dip under 0.22, else the clearest dip under 0.35.
         let tauEst = -1;
         for (let tau = minTau; tau <= maxTau; tau++) {
-          if (cmndf[tau] < threshold) {
+          if (cmndf[tau] < 0.22) {
             while (tau + 1 <= maxTau && cmndf[tau + 1] < cmndf[tau]) tau++;
             tauEst = tau;
             break;
           }
         }
-        if (tauEst === -1) return { freq: -1, rms };
+        if (tauEst === -1) {
+          let bestTau = -1;
+          let bestVal = Infinity;
+          for (let tau = minTau; tau <= maxTau; tau++) {
+            if (cmndf[tau] < bestVal) { bestVal = cmndf[tau]; bestTau = tau; }
+          }
+          if (bestTau !== -1 && bestVal < 0.35) tauEst = bestTau;
+        }
+        if (tauEst === -1) return { freq: -1, rms, clarity: 0 };
 
-        // Parabolic interpolation for sub-sample precision
         let betterTau = tauEst;
         if (tauEst > 1 && tauEst < maxTau) {
           const s0 = cmndf[tauEst - 1], s1 = cmndf[tauEst], s2 = cmndf[tauEst + 1];
           const denom = 2 * (2 * s1 - s2 - s0);
           if (denom !== 0) betterTau = tauEst + (s2 - s0) / denom;
         }
-        const freq = sampleRate / betterTau;
-        if (!Number.isFinite(freq) || freq < 180 || freq > 1100) return { freq: -1, rms };
-        return { freq, rms };
+        let freq = sampleRate / betterTau;
+        // Highest real note here is F5 698Hz; anything well above that is
+        // an octave-up harmonic error, so fold it back instead of dropping
+        // the note entirely (a likely "loud but not heard" cause).
+        while (freq > 760) freq /= 2;
+        if (!Number.isFinite(freq) || freq < 160 || freq > 760) return { freq: -1, rms, clarity: 0 };
+        return { freq, rms, clarity: Math.max(0, 1 - cmndf[tauEst]) };
       }
 
       function freqToMidiAndCents(freq) {
@@ -3864,7 +3946,8 @@
               audio: {
                 echoCancellation: false,
                 noiseSuppression: false,
-                autoGainControl: false
+                autoGainControl: false,
+                channelCount: { ideal: 1 }
               }
             });
           } catch (constraintErr) {
@@ -3882,14 +3965,15 @@
           }
 
           const src = ctx.createMediaStreamSource(micStream);
-          micGainNode = ctx.createGain();
-          micGainNode.gain.value = Math.min(10, Math.max(1, Number(appState.settings.micGain) || 7.0));
+          // Raw signal into the analyser: no waveform gain, so loud playing
+          // cannot clip before pitch detection. micGain is virtual and
+          // only scales the RMS gate / meter (see effectiveThreshold).
+          micGainNode = null;
           analyser = ctx.createAnalyser();
           analyser.fftSize = 2048;
           analyser.smoothingTimeConstant = 0;
           micBuffer = new Float32Array(analyser.fftSize);
-          src.connect(micGainNode);
-          micGainNode.connect(analyser);
+          src.connect(analyser);
 
           isListening = true;
           noiseFloor = 0;
@@ -3898,6 +3982,7 @@
           lastStableMidi = null;
           stableFrames = 0;
           lastTriggeredMidi = null;
+          rmsTroughSinceTrigger = Infinity;
           $("#btn-mic").classList.add("listening");
           $("#btn-mic-text").textContent = "停止收音（正在聽鋼琴...）";
           $("#heard-pill").textContent = "校準環境噪音中，請先不要彈琴…";
@@ -3919,13 +4004,13 @@
             }
             if (calibrationSamples.length) {
               const sorted = [...calibrationSamples].sort((a, b) => a - b);
-              noiseFloor = sorted[Math.floor(sorted.length / 2)] || 0;
+              noiseFloor = sorted[Math.floor(sorted.length * 0.25)] || 0; // lower quartile: a cough/ringing tail should not raise the gate
               calibrationSamples = [];
               $("#heard-pill").textContent = "收音中...";
               showToast("校準完成！現在對著鋼琴彈一個音試試看 🎹");
             }
             const effThres = effectiveThreshold();
-            const { freq, rms } = detectPitchYIN(micBuffer, ctx.sampleRate, effThres);
+            const { freq, rms, clarity } = detectPitchYIN(micBuffer, ctx.sampleRate, effThres);
 
             if (freq > 0) {
               const { midi, cents } = freqToMidiAndCents(freq);
@@ -3936,16 +4021,25 @@
                 stableFrames = 1;
               }
               const now = performance.now();
-              const isNewAttack = (midi !== lastTriggeredMidi) || (now - lastTriggerMs > 600) || (rms > rmsPrev * 1.35 && rms > effThres * 1.2 && now - lastTriggerMs > 220);
-              if (stableFrames >= 3 && isNewAttack && NOTE_BY_MIDI[midi]) {
+              if (now - lastTriggerMs > 120 && rms < rmsTroughSinceTrigger) rmsTroughSinceTrigger = rms;
+              // Repeated same notes (Mario/Shin-chan): compare against the
+              // decay trough since the last trigger, not the previous frame
+              // -- overlapping analyser windows make a 1.35x frame jump rare.
+              const isNewAttack = (midi !== lastTriggeredMidi)
+                || (now - lastTriggerMs > 700)
+                || (now - lastTriggerMs > 200 && rms > Math.max(effThres * 1.4, rmsTroughSinceTrigger * 1.5));
+              const neededFrames = clarity >= 0.75 ? 2 : 3;
+              if (stableFrames >= neededFrames && isNewAttack && NOTE_BY_MIDI[midi]) {
                 lastTriggeredMidi = midi;
                 lastTriggerMs = now;
+                rmsTroughSinceTrigger = Infinity;
                 handleIncomingNote(midi, freq, cents);
               }
             } else {
               lastStableMidi = null;
               stableFrames = 0;
-              if (rms < effThres * 0.6) {
+              if (rms < rmsTroughSinceTrigger) rmsTroughSinceTrigger = rms;
+              if (rms < effThres * 0.9) {
                 lastTriggeredMidi = null;
               }
             }
@@ -4050,9 +4144,9 @@
         $("#sw-assist").classList.toggle("on", s.assistMode);
         $("#range-sensitivity").value = s.sensitivity;
         $("#range-mic-gain").value = s.micGain;
-        $("#gain-desc").textContent = `${Number(s.micGain).toFixed(1)} 倍（正常彈奏收不到時調高，環境吵雜誤判時調低）`;
+        $("#gain-desc").textContent = `${Number(s.micGain).toFixed(1)} 倍・超強收音版（大聲不失真、小聲也聽得到；吵雜誤判時調低）`;
 
-        const sensLabels = { 1: "偏低（環境吵雜時）", 2: "略低", 3: "標準（適合安靜房間）", 4: "靈敏（距離較遠）", 5: "超靈敏（輕輕彈也聽得到）" };
+        const sensLabels = { 1: "偏低（環境吵雜時）", 2: "略低", 3: "標準（適合安靜房間）", 4: "靈敏（距離較遠）", 5: "超強收音（輕輕彈也聽得到）" };
         $("#sens-desc").textContent = sensLabels[s.sensitivity];
 
         const modePill = $("#btn-toggle-mode");
@@ -4099,11 +4193,10 @@
         applySettingsUI();
       });
       $("#range-mic-gain").addEventListener("input", (e) => {
-        const prevGain = Number(appState.settings.micGain) || 7.0;
-        const nextGain = Math.min(10, Math.max(1, Number(e.target.value) || 7.0));
+        const nextGain = Math.min(16, Math.max(1, Number(e.target.value) || 10.0));
         appState.settings.micGain = nextGain;
-        if (noiseFloor > 0 && prevGain > 0) noiseFloor *= nextGain / prevGain;
-        if (micGainNode) micGainNode.gain.value = nextGain;
+        // Virtual gain: raw noiseFloor and waveform are unchanged; only the
+        // RMS gate and meter scale, effective immediately.
         saveState();
         applySettingsUI();
       });
